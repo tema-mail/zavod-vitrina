@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Прототип – выбор H1 главной AI Завода (21 кандидат)</title>
+<!-- kit.css вставлен целиком (прототип – один файл, открывается без интернета) -->
+<style>
+:root {
+  --ink: #141414; --muted: #5f5f5f; --line: #b9b9b9; --fill: #ececec; --fill2: #f6f6f6; --paper: #ffffff;
+  --note: #fff6c8; --note-line: #c9b44a; --ask: #7a1f1f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --wrap: 1180px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--font); }
+img { max-width: 100%; }
+a { color: var(--ink); }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.2vw, 46px); }
+h2 { font-size: clamp(22px, 3vw, 32px); }
+h3 { font-size: 18px; }
+p { margin: 0; }
+.w-wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.w-stack { display: grid; gap: 14px; }
+.w-muted { color: var(--muted); }
+
+/* Панель прототипа: переключатели «Логика» и «Комментарии» */
+.w-bar { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; font: 13px/1.3 var(--mono); }
+.w-bar .w-wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-block: 8px; }
+.w-bar b { font-weight: 600; }
+.w-bar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* Блок и его подпись логики */
+.w-block { border-top: 1px dashed var(--line); padding-block: 40px; position: relative; }
+.w-logic { display: none; font: 12.5px/1.45 var(--mono); background: var(--fill2); border: 1px solid var(--line); padding: 8px 10px; margin-bottom: 18px; }
+body.show-logic .w-logic { display: block; }
+.w-logic b { font-weight: 700; }
+.w-note { display: none; background: var(--note); border: 1px dashed var(--note-line); padding: 8px 10px; font-size: 13.5px; margin-top: 12px; }
+body.show-notes .w-note { display: block; }
+.w-note::before { content: "Дизайнеру: "; font-weight: 700; }
+.w-seo { display: none; font: 13px/1.5 var(--mono); background: #eef3ff; border: 1px solid #8aa0d6; padding: 12px 14px; margin: 12px auto; max-width: var(--wrap); }
+body.show-seo .w-seo { display: block; }
+.w-seo table { border-collapse: collapse; width: 100%; }
+.w-seo td { border-top: 1px solid #c9d4ee; padding: 4px 6px; vertical-align: top; }
+.w-seo td:first-child { white-space: nowrap; font-weight: 700; width: 1%; }
+.w-seo .bad { color: var(--ask); font-weight: 700; }
+.w-seo ul { margin: 0; padding-left: 18px; }
+.w-ask { color: var(--ask); font-weight: 600; background: #f7e9e9; padding: 0 4px; }
+
+/* Место под фото/видео/схему: роль, а не «картинка» */
+.w-media { background: repeating-linear-gradient(45deg, var(--fill), var(--fill) 10px, var(--fill2) 10px, var(--fill2) 20px);
+  border: 1px solid var(--line); min-height: 220px; display: grid; place-items: center; text-align: center; padding: 16px;
+  color: var(--muted); font-size: 14px; }
+.w-media::before { content: "▣ "; }
+.w-media.small { min-height: 120px; }
+
+/* Кнопки */
+.w-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink);
+  background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+.w-btn.ghost { background: transparent; color: var(--ink); }
+.w-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.w-hint { font-size: 13px; color: var(--muted); }
+
+/* Шапка */
+.w-header .w-wrap { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding-block: 12px; }
+.w-logo { border: 2px solid var(--ink); padding: 6px 10px; font-weight: 700; }
+.w-descr { font-size: 13.5px; color: var(--muted); max-width: 34ch; }
+.w-contacts-top { display: grid; gap: 2px; font-size: 14px; text-align: right; }
+.w-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; border-top: 1px solid var(--line); padding-block: 8px; }
+
+/* Первый экран */
+.w-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.w-hero ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.w-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Сетки и карточки */
+.w-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; }
+.w-card { border: 1px solid var(--line); padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.w-card .w-media { min-height: 140px; }
+.w-price { font-weight: 700; }
+
+/* Этапы */
+.w-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px; counter-reset: st; }
+.w-steps li { border: 1px solid var(--line); padding: 14px; counter-increment: st; display: grid; gap: 6px; }
+.w-steps li::before { content: counter(st); font-weight: 700; font-size: 22px; }
+
+/* Таблица */
+.w-table-wrap { overflow-x: auto; }
+.w-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.w-table th, .w-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.w-table th { background: var(--fill2); }
+
+/* FAQ */
+.w-faq details { border: 1px solid var(--line); padding: 12px 14px; }
+.w-faq details + details { border-top: 0; }
+.w-faq summary { font-weight: 600; cursor: pointer; }
+
+/* Форма */
+.w-form { border: 2px solid var(--ink); padding: 18px; display: grid; gap: 12px; max-width: 520px; }
+.w-field { display: grid; gap: 4px; font-size: 14px; }
+.w-field input, .w-field select { min-height: 44px; border: 1px solid var(--ink); padding: 0 10px; font: inherit; background: #fff; }
+/* длинный вариант в select не распирает форму на телефоне (18.11.2026: вылезало на 8 px при 390) */
+.w-form > *, .w-field { min-width: 0; }
+.w-field input, .w-field select { width: 100%; max-width: 100%; }
+.w-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+
+/* Полоса призыва */
+.w-cta { background: var(--fill); padding: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+/* Плашка призыва между блоками: section.w-block.w-cta-strip с одной строкой предложения и кнопкой или мини-формой (карточка prizyv-mezhdu-blokami) */
+.w-block.w-cta-strip { padding-block: 16px; }
+.w-cta-strip .w-cta { padding: 14px 18px; }
+.w-cta-strip .w-cta p { margin: 0; font-weight: 600; }
+
+/* Состояние формы после отправки (карточка stranica-spasibo-sleduyushchiy-shag): видно по переключателю «После отправки» */
+.w-success { display: none; border: 2px dashed var(--ink); padding: 14px; background: var(--fill); }
+.w-success p { margin: 0 0 6px; }
+body.show-success .w-success { display: block; }
+
+/* Подвал */
+.w-footer { background: var(--fill2); border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px; }
+
+/* Липкая панель действий на телефоне */
+.w-sticky { display: none; }
+header.w-block { padding-block: 0; border-top: 0; }
+header.w-block > .w-logic { margin: 8px auto; max-width: var(--wrap); }
+
+@media (max-width: 760px) {
+  .w-hide-m { display: none !important; }
+  /* Мобильная шапка: логотип, короткий дескриптор и «Меню»; звонок и мессенджеры – в липкой панели снизу */
+  .w-header .w-wrap { flex-wrap: nowrap; padding-block: 8px; gap: 10px; }
+  .w-header .w-contacts-top, .w-header .w-wrap > .w-btn, .w-nav { display: none !important; }
+  .w-header .w-descr { font-size: 12px; line-height: 1.3; }
+  .w-header > div.w-wrap:has(> .w-logo)::after { content: "☰ Меню"; margin-left: auto; border: 1px solid var(--ink); padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+  .w-hero .w-media, .w-block[data-n="1"] .w-media:first-of-type { min-height: 160px; }
+  .w-bar .w-wrap { padding-block: 4px; gap: 4px 10px; font-size: 11px; }
+  .w-hero { grid-template-columns: 1fr; }
+  .w-grid { grid-template-columns: repeat(var(--cols-m, 2), minmax(0, 1fr)); }
+  .w-steps { grid-template-columns: 1fr; }
+  .w-contacts-top { text-align: left; }
+  .w-block { padding-block: 28px; }
+  .w-sticky { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: #fff; border-top: 1px solid var(--line); }
+  body { padding-bottom: 72px; }
+}
+@media (max-width: 420px) { .w-grid.one-m { grid-template-columns: 1fr; } }
+</style>
+<!-- Стили этой страницы: служебные плашки кандидатов и оглавление -->
+<style>
+.oglavlenie { background: var(--fill2); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.oglavlenie .w-wrap { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: baseline; padding-block: 10px; }
+.oglavlenie b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.oglavlenie a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.oglavlenie a:hover { color: var(--ink); text-decoration: underline; }
+.ofr-tag { font: 13px/1.45 var(--mono); color: var(--muted); background: var(--fill2); border: 1px dashed var(--line); display: inline-block; padding: 4px 9px; width: fit-content; max-width: 100%; }
+.pod { font-size: 17.5px; line-height: 1.45; color: #2c2c2c; max-width: 680px; }
+.dop { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 680px; }
+.bs { display: grid; gap: 8px; max-width: 680px; }
+.bs .r { border: 1px solid var(--line); background: var(--fill2); padding: 10px 14px; display: grid; gap: 4px; }
+.bs .most { font-weight: 600; }
+.cep { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; max-width: 680px; }
+.cep b { border: 1px solid var(--ink); padding: 6px 12px; font-weight: 600; font-size: 15px; }
+.cep i { font-style: normal; color: var(--muted); font-size: 15px; }
+table.cmp { width: 100%; max-width: 640px; border-collapse: collapse; font-size: 14.5px; }
+table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.cmp th { background: var(--fill2); }
+.w-btn.big { font-size: 20px; min-height: 60px; padding: 0 34px; }
+</style>
+</head>
+<body>
+
+<div class="w-bar"><div class="w-wrap">
+  <b>Прототип · AI Завод · выбор H1 главной · 21 кандидат · 28.11.2026</b>
+  <label><input type="checkbox" id="t-logic"> Логика блоков</label>
+  <label><input type="checkbox" id="t-notes"> Комментарии дизайнеру</label>
+  <label><input type="checkbox" id="t-seo"> SEO страницы</label>
+  <label><input type="checkbox" id="t-success"> После отправки</label>
+  <span>Меток «запросить»: <b id="ask-count">0</b></span>
+</div></div>
+
+<!-- Служебное оглавление кандидатов: якоря скроллят к блокам. Не контент страницы. -->
+<nav class="oglavlenie" data-sluzhebnyy><div class="w-wrap">
+  <b>Оглавление кандидатов:</b>
+  <a href="#ofr-0">№0 прежний</a>
+  <a href="#ofr-1">№1 ПРВ</a>
+  <a href="#ofr-2">№2 PAS</a>
+  <a href="#ofr-3">№3 AIDA</a>
+  <a href="#ofr-4">№4 BAB</a>
+  <a href="#ofr-5">№5 FAB</a>
+  <a href="#ofr-6">№6 CORE</a>
+  <a href="#ofr-7">№7 обещание</a>
+  <a href="#ofr-8">№8 5 кубиков</a>
+  <a href="#ofr-9">№9 соковыжималка</a>
+  <a href="#ofr-10">№10 игольчатый</a>
+  <a href="#ofr-11">№11 4U</a>
+  <a href="#ofr-12">№12 PMHS</a>
+  <a href="#ofr-13">№13 результат</a>
+  <a href="#ofr-14">№14 боль</a>
+  <a href="#ofr-15">№15 категория</a>
+  <a href="#ofr-16">№16 Хормози</a>
+  <a href="#ofr-17">№17 Хормози-2</a>
+  <a href="#ofr-18">№18 Хант-3</a>
+  <a href="#ofr-19">№19 JTBD</a>
+  <a href="#ofr-20">№20 CTA</a>
+</div></nav>
+
+<!-- Служебная страница для выбора направления H1: SEO-задания нет, поля заполнены как для служебной. -->
+<script type="application/json" id="w-seo">{"title": "Выбор H1 главной AI Завода – 21 кандидат", "description": "Служебный прототип: прежний текст владельца и 20 офферов по формулам копирайтинга, каждый своим блоком. Для выбора направления H1 главной витрины.", "zapros": "не применимо – служебная страница", "schema": "не применимо", "links": []}</script>
+<div class="w-seo" id="w-seo-box"></div>
+
+<main>
+  <section class="w-block" id="ofr-0" data-n="0" data-name="№0 прежний текст" data-question="Куда я попал и решают ли здесь мою задачу?" data-proof="проверка ценности v4: статьи из спроса, отчёт недели, код ваш">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №0 · прежний текст владельца · ступень Ханта: 5 (готов купить)</p>
+      <h1>Сделайте сайт, который продвигает себя сам</h1>
+      <p class="pod">Готовый SEO-завод: статьи под реальный спрос вашего рынка, выкладка на сайт и отчёт недели с цифрами. Код и настройки остаются у вас.</p>
+      <ul class="dop">
+        <li>Каждая тема – из Wordstat, а не «для объёма»</li>
+        <li>Каждый текст проходит замер живости – ниже 70 не выходит на сайт</li>
+        <li>Раз в неделю – отчёт: что вышло и что принесло</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки: если завод не подходит – скажем прямо</span></div>
+      <p class="w-note">Виджеты страницы: не подключаю – это служебный прототип для выбора H1, формы-заглушки. Почему так: сравнение кандидатов, не боевой лендинг; на боевой главной набор по плану v4 (Telegram, липкая панель).</p>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-1" data-n="1" data-name="№1 ПРВ" data-question="Почему меня нет в поиске, когда клиенты ищут?" data-proof="статьи под реальный спрос (Wordstat), рост видно в отчёте недели">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №1 · формула ПРВ: боль→решение→выгода · фаворит разбора</p>
+      <h1>Клиенты ищут ваши услуги в поиске – и не находят вас. Завод наполняет сайт статьями под реальный спрос, и вы видите рост в отчёте</h1>
+      <p class="pod">AI Завод – статьи под реальный спрос, которые выходят сами</p>
+      <ul class="dop">
+        <li>Боль: клиенты ищут – вас в выдаче нет</li>
+        <li>Решение: завод пишет статьи под запросы из Wordstat и выкладывает сам</li>
+        <li>Выгода: рост видно в отчёте недели с цифрами</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-2" data-n="2" data-name="№2 PAS" data-question="Что будет с сайтом, если ничего не менять?" data-proof="конвейер: спрос, тексты, выкладка, отчёт недели">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №2 · формула PAS: проблема→усиление→решение</p>
+      <h1>Сайт без новых статей теряет позиции каждую неделю: конкуренты растут, вы – нет. Завод включает конвейер – и сайт начинает расти сам</h1>
+      <p class="pod">Конвейер статей для вашего сайта: спрос, тексты, выкладка, отчёт</p>
+      <ul class="dop">
+        <li>Проблема: сайт стоит без новых статей</li>
+        <li>Усиление: конкуренты публикуют каждую неделю и обгоняют</li>
+        <li>Решение: конвейер – спрос, тексты, выкладка, отчёт недели</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-3" data-n="3" data-name="№3 AIDA" data-question="Чем это лучше обычного SEO и ИИ-генераторов?" data-proof="замер живости с порогом 70, код ваш, 49 900 ₽ раз">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №3 · формула AIDA</p>
+      <h1>Что если бы статьи для сайта писались и выходили сами – под реальный спрос, без «нейросети»-запаха? 49 900 ₽ раз, и конвейер работает</h1>
+      <p class="pod">SEO-завод: замер живости порог 70, отчёт недели, код ваш</p>
+      <ul class="dop">
+        <li>Интерес: замер живости – ниже 70 статья на сайт не выходит</li>
+        <li>Желание: код и настройки остаются у вас – не аренда</li>
+        <li>Действие: бесплатный разбор с планом статей</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-4" data-n="4" data-name="№4 BAB" data-question="Как перейти от «контент стоит» к растущему сайту?" data-proof="отчёт недели с цифрами, 49 900 ₽ раз за настрой">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №4 · формула BAB: было→стало→мост</p>
+      <h1>Раньше: платить SEO-щику и не видеть, что он делает. Теперь: статьи выходят сами, отчёт недели показывает цифры. Мост – завод за 49 900 ₽</h1>
+      <p class="pod">Из «контент стоит» – в растущий сайт, за один настрой</p>
+      <div class="bs">
+        <div class="r"><p><b>Было:</b> платите SEO-щику – и не видите, что он делает</p><p><b>Стало:</b> отчёт недели показывает цифры: что вышло и что принесло</p></div>
+        <div class="r"><p><b>Было:</b> на тексты нет времени</p><p><b>Стало:</b> статьи выходят сами – вы только утверждаете темы</p></div>
+        <p class="most">Мост – завод за 49 900 ₽: настройка один раз</p>
+      </div>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-5" data-n="5" data-name="№5 FAB" data-question="Откуда берутся темы и зачем они клиентам?" data-proof="темы из Wordstat, замер живости каждого текста">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №5 · формула FAB: свойство→преимущество→выгода</p>
+      <h1>Конвейер статей из реального спроса: темы из Wordstat – значит статьи под то, что ищут клиенты, – значит заявки с поиска, а не «контент для объёма»</h1>
+      <p class="pod">Статьи, которые ищут ваши клиенты, а не поисковики «для объёма»</p>
+      <ul class="dop">
+        <li>Свойство: темы – из Wordstat, спрос вашего рынка</li>
+        <li>Преимущество: статьи под то, что реально ищут клиенты</li>
+        <li>Выгода: заявки с поиска, а не «контент для объёма»</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-6" data-n="6" data-name="№6 CORE" data-question="Подойдёт ли мне, если устал платить SEO-щикам?" data-proof="настройка, поддержка, код остаётся у вас">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №6 · формула CORE (Кадыров)</p>
+      <h1>Для владельцев сайтов, которые устали платить SEO-щикам: завод пишет статьи под реальный спрос и выкладывает сам – без агентских цен и «нейро»-текстов</h1>
+      <p class="pod">Готовый SEO-завод: настройка, поддержка, код остаётся у вас</p>
+      <ul class="dop">
+        <li>Для кого: владельцы сайтов, которые устали платить SEO-щикам</li>
+        <li>Что делает: статьи под реальный спрос и выкладка без вашего участия</li>
+        <li>Чем лучше: без агентских цен – 49 900 ₽ раз, код остаётся у вас</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-7" data-n="7" data-name="№7 обещание" data-question="Как увидеть результат, а не верить на слово?" data-proof="отчёт недели с цифрами, разбор бесплатный">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №7 · формула «Маркетинговое обещание»</p>
+      <h1>Перестаньте платить за невидимый SEO: завод делает статьи под ваш спрос и показывает отчёт недели с цифрами</h1>
+      <p class="pod">Результат виден в отчёте, а не «доверяйся нам»</p>
+      <ul class="dop">
+        <li>Раз в неделю отчёт: статьи, план, цифры</li>
+        <li>Никаких «мы работаем над этим» – видно всё</li>
+        <li>До покупки – бесплатный разбор вашего сайта</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-8" data-n="8" data-name="№8 5 кубиков" data-question="Что я буду делать каждую неделю?" data-proof="утверждение тем, отчёт с цифрами, код ваш, бесплатный разбор">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №8 · формула 5 кубиков: результат+срок+простота+риск</p>
+      <h1>Статьи выходят каждую неделю сами: вы утверждаете темы, видите цифры в отчёте, код остаётся у вас. Начало – бесплатный разбор</h1>
+      <p class="pod">Понятно, что происходит с сайтом каждую неделю</p>
+      <ul class="dop">
+        <li>Результат: статьи выходят каждую неделю сами</li>
+        <li>Простота: вы утверждаете темы и раз в неделю смотрите отчёт</li>
+        <li>Риск снят: код ваш, вход – бесплатный разбор</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-9" data-n="9" data-name="№9 соковыжималка" data-question="Сколько времени это отнимет у меня?" data-proof="вы утверждаете темы; механика открыто">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №9 · формула Соковыжималка: результат+ЦА+УТП+эмоция</p>
+      <h1>Спокойный маркетолог: статьи под реальный спрос выходят сами, сайт растёт, вы просто утверждаете</h1>
+      <p class="pod">Вся механика открыто – пишем только о проверенном</p>
+      <ul class="dop">
+        <li>Результат: сайт растёт</li>
+        <li>ЦА: маркетолог и предприниматель</li>
+        <li>УТП: темы из Wordstat, замер живости, отчёт недели</li>
+        <li>Эмоция: спокойно – вы просто утверждаете</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-10" data-n="10" data-name="№10 игольчатый" data-question="Это ещё одна SEO-услуга со всем сразу?" data-proof="один продукт: статьи под спрос, одна цена 49 900 ₽">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №10 · формула Игольчатый (сужение)</p>
+      <h1>Не «SEO-услуги вообще», а конвейер именно статейных страниц под спрос вашего рынка</h1>
+      <p class="pod">Один продукт: статьи под спрос, больше ничего</p>
+      <ul class="dop">
+        <li>Сужение: не SEO-услуги вообще – только статейные страницы под спрос</li>
+        <li>Один продукт и одна цена: 49 900 ₽</li>
+        <li>Не курс и не агентство</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-11" data-n="11" data-name="№11 4U" data-question="Почему стоит начать сейчас?" data-proof="запуск за один настрой, разбор бесплатный">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №11 · формула 4U: срочно/уникально/полезно/конкретно</p>
+      <h1>Пока вы решаете – конкуренты публикуют. Завод запускается за 1 настрой: статьи выходят с первой недели</h1>
+      <p class="pod">Старт конвейера за один настрой, разбор бесплатный</p>
+      <ul class="dop">
+        <li>Срочно: пока вы решаете – конкуренты публикуют</li>
+        <li>Конкретно: запуск за один настрой, без вашего времени на тексты</li>
+        <li>Полезно: бесплатный разбор с планом статей до покупки</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-12" data-n="12" data-name="№12 PMHS" data-question="Как это работает без моего времени?" data-proof="конвейер: спрос → темы на утверждение → статьи → выкладка">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №12 · формула PMHS: боль→механизм→надежда→решение · фаворит разбора</p>
+      <h1>Контент стоит, времени писать нет. Механизм – конвейер: спрос → темы на утверждение → статьи → выкладка. Так сайт растёт, и вы это видите</h1>
+      <p class="pod">Конвейер, который не требует вашего времени на тексты</p>
+      <div class="cep"><b>спрос</b><i>→</i><b>темы на утверждение</b><i>→</i><b>статьи</b><i>→</i><b>выкладка</b><i>→</i><b>отчёт недели</b></div>
+      <ul class="dop">
+        <li>Ваше время: утвердить темы и раз в неделю посмотреть отчёт</li>
+        <li>Ниже 70 текст не выходит: каждый проходит замер живости</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-13" data-n="13" data-name="№13 результат" data-question="Что я получу в итоге?" data-proof="рост виден в отчёте недели, замер живости каждого текста">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №13 · угол «результат»</p>
+      <h1>Сайт, который приносит заявки из поиска без вашего участия в текстах</h1>
+      <p class="pod">Рост виден в отчёте недели</p>
+      <ul class="dop">
+        <li>Без вашего участия в текстах: пишем и выкладываем сами</li>
+        <li>Каждый текст – замер живости, ниже 70 не выходит на сайт</li>
+        <li>Что вышло и что принесло – в отчёте недели</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-14" data-n="14" data-name="№14 боль" data-question="Почему я не верю текущему SEO?" data-proof="цифры открыто: отчёт недели, разборы, кейс этого сайта и EV Sibir">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №14 · угол «боль»</p>
+      <h1>Хватит платить за SEO, которого не видно в цифрах</h1>
+      <p class="pod">Цифры открыто: отчёт недели, разборы, кейс этого сайта</p>
+      <ul class="dop">
+        <li>Кейс под боком: этот сайт – витрину ведёт сам завод, рядом EV Sibir</li>
+        <li>Отчёт недели: что вышло и что принесло – с цифрами</li>
+        <li>Если завод не подходит – скажем прямо</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-15" data-n="15" data-name="№15 категория" data-question="Что такое SEO-завод?" data-proof="не курс и не агентство – завод: настройка один раз, работает на вашем сайте">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №15 · угол «категория»</p>
+      <h1>SEO-завод: конвейер статейного продвижения для вашего сайта</h1>
+      <p class="pod">Не курс и не агентство – завод</p>
+      <ul class="dop">
+        <li>Конвейер: спрос → статьи → выкладка → отчёт недели</li>
+        <li>Настройка один раз – работает на вашем сайте</li>
+        <li>Код остаётся у вас</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-16" data-n="16" data-name="№16 Хормози" data-question="Что я получаю за свои деньги?" data-proof="4–8 статей в месяц, механика открыто">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №16 · формула Хормози: уравнение ценности</p>
+      <h1>Больше статей за ту же цену агентства: конвейер делает 4–8 статей в месяц сам – время и усилия ваши близки к нулю</h1>
+      <p class="pod">Четыре проекта уже на заводе, механика открыто</p>
+      <ul class="dop">
+        <li>Числитель: 4–8 статей в месяц конвейер делает сам</li>
+        <li>Знаменатель: ваше время – утвердить темы и глянуть отчёт</li>
+        <li>Механика открыто: разборы и отчёты недели</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-17" data-n="17" data-name="№17 Хормози-2" data-question="Почему один раз, а не каждый месяц?" data-proof="код ваш: не аренда, не абонентка, 49 900 ₽ раз">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №17 · формула Хормози: вместо X за Y – Z</p>
+      <h1>Вместо «платить SEO-щику каждый месяц и не видеть результата» – один раз 49 900 ₽ за завод, который ваш навсегда</h1>
+      <p class="pod">Код ваш: не аренда, не абонентка</p>
+      <ul class="dop">
+        <li>Вместо: платить SEO-щику каждый месяц и не видеть результата</li>
+        <li>Получаете: завод один раз за 49 900 ₽ – он ваш навсегда</li>
+        <li>Поддержка и обновления входят</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-18" data-n="18" data-name="№18 Хант-3" data-question="Чем завод лучше агентства и «самому»?" data-proof="сравнение открыто в разборах: цены, скорости, результаты">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №18 · формула Хант, ступень 3 – сравнение · фаворит разбора</p>
+      <h1>Три пути наполнить сайт: агентство (дорого, непрозрачно), самому (нет времени), конвейер (статьи сами, отчёты видны). Четвёртый – завод</h1>
+      <p class="pod">Сравнение открыто в разборах: цены, скорости, результаты</p>
+      <table class="cmp">
+        <tr><th>Путь</th><th>Что на деле</th></tr>
+        <tr><td>Агентство</td><td>Дорого, непрозрачно</td></tr>
+        <tr><td>Самому</td><td>Нет времени</td></tr>
+        <tr><td>Конвейер</td><td>Статьи сами, отчёты видны</td></tr>
+      </table>
+      <ul class="dop">
+        <li>Четвёртый – завод: настроили один раз, дальше статьи выходят сами</li>
+        <li>Цены, скорости и результаты по каждому пути – в открытых разборах</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-19" data-n="19" data-name="№19 JTBD" data-question="Кто будет делать эту работу?" data-proof="10+ лет сайтами, живые люди на поддержке">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №19 · формула JTBD – «нанимаемый» оффер</p>
+      <h1>Нанимайте завод на работу: он пишет статьи под спрос, выкладывает и отчитывается – а вы утверждаете темы</h1>
+      <p class="pod">10+ лет сайтами, живые люди на поддержке</p>
+      <ul class="dop">
+        <li>Нанимаете: пишет статьи под спрос, выкладывает и отчитывается</li>
+        <li>Ваше участие: утвердить темы</li>
+        <li>10+ лет сайтами, живые люди на поддержке</li>
+      </ul>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Разобрать мой сайт</a><a class="w-btn ghost" href="#">Хочу спросить</a><span class="w-hint">Бесплатно, до покупки</span></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="ofr-20" data-n="20" data-name="№20 CTA" data-question="Какой первый шаг?" data-proof="разбор бесплатный, ответ с планом статей">
+    <div class="w-wrap w-stack">
+      <p class="ofr-tag" data-sluzhebnyy>кандидат №20 · формула CTA-формула (кнопки)</p>
+      <h1>Разбор бесплатный: скажем прямо, подходит или нет</h1>
+      <p class="pod">Кнопка: «Разобрать мой сайт – бесплатно, ответ с планом статей» вместо «Оставить заявку»</p>
+      <div class="w-actions"><a class="w-btn big" href="#zayavka">Разобрать мой сайт</a><span class="w-hint">ответ с планом статей</span></div>
+      <ul class="dop">
+        <li>До покупки и без обязательств: если завод не подходит – скажем прямо</li>
+        <li>Ответ – с планом статей: видно, что именно завод сделает на вашем сайте</li>
+        <li>Связь в Telegram – без звонков, если не хочется</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="w-footer"><div class="w-wrap w-stack">
+  <span>Служебный прототип для выбора направления H1 главной витрины AI Завода. Тексты офферов и дескрипторов – дословно из разбора «Офферы главной витрины: 20 формул» от 28.11.2026, доп-тексты – на фактуре плана главной v4.</span>
+</div></footer>
+
+<div class="w-sticky"><a class="w-btn" href="tel:+70000000000">Позвонить</a><a class="w-btn ghost" href="#">Написать</a></div>
+
+<script>
+// Переключатели прототипа и подпись логики над каждым блоком (по умолчанию скрыто).
+document.querySelectorAll('.w-block').forEach(function (b) {
+  var d = b.dataset, el = document.createElement('div');
+  el.className = 'w-logic';
+  el.innerHTML = '<b>Блок ' + (d.n || '?') + ' · ' + (d.name || '') + '</b><br>Вопрос клиента: ' + (d.question || '–') + '<br>Опора: ' + (d.proof || '–') + (d.next ? '<br>Дальше спросит: ' + d.next : '');
+  if (b.tagName === 'HEADER') b.prepend(el); else (b.querySelector('.w-wrap') || b).prepend(el);
+});
+document.getElementById('t-logic').addEventListener('change', function (e) { document.body.classList.toggle('show-logic', e.target.checked); });
+document.getElementById('t-notes').addEventListener('change', function (e) { document.body.classList.toggle('show-notes', e.target.checked); });
+document.getElementById('t-seo').addEventListener('change', function (e) { document.body.classList.toggle('show-seo', e.target.checked); });
+document.getElementById('t-success').addEventListener('change', function (e) { document.body.classList.toggle('show-success', e.target.checked); });
+(function () {
+  var src = document.getElementById('w-seo'), box = document.getElementById('w-seo-box');
+  if (!src || !box) return;
+  var d = JSON.parse(src.textContent), esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  var len = function (t, max) { return ' <span class="' + (t.length > max ? 'bad' : '') + '">(' + t.length + ' / ' + max + ')</span>'; };
+  var heads = [].map.call(document.querySelectorAll('main h1, main h2, header h1'), function (h) { return '<li>' + h.tagName + ' – ' + esc(h.textContent.trim()) + '</li>'; }).join('');
+  var alts = [].map.call(document.querySelectorAll('.w-media[data-alt]'), function (m) { return '<li>' + esc(m.dataset.alt) + '</li>'; }).join('');
+  box.innerHTML = '<table><tr><td>title</td><td>' + esc(d.title) + len(d.title, 65) + '</td></tr><tr><td>description</td><td>' + esc(d.description) + len(d.description, 160) +
+    '</td></tr><tr><td>запрос</td><td>' + esc(d.zapros || '–') + '</td></tr><tr><td>заголовки</td><td><ul>' + heads + '</ul></td></tr><tr><td>alt</td><td><ul>' + (alts || '<li>–</li>') +
+    '</td></tr><tr><td>разметка</td><td>' + esc(d.schema || '–') + '</td></tr><tr><td>ссылки</td><td><ul>' + (d.links || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></td></tr></table>';
+})();
+document.getElementById('ask-count').textContent = document.querySelectorAll('.w-ask').length;
+// Любая форма: галочка data-agree включает кнопку отправки своей формы.
+document.querySelectorAll('form').forEach(function (f) {
+  var a = f.querySelector('[data-agree]'), btn = f.querySelector('button[type="submit"], button:not([type])');
+  if (a && btn) a.addEventListener('change', function () { btn.disabled = !a.checked; });
+});
+</script>
+</body>
+</html>
