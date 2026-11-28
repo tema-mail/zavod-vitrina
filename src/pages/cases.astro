@@ -1,0 +1,23 @@
+---
+// /cases/ – хаб кейсов. Кейсы клиентов – только с «да» клиента; пока четыре наших проекта и ссылка на открытые разборы.
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Проекты завода и открытые разборы – AI Завод"
+  description="Завод ведёт EV Sibir, Баланс, TEYES Sibir и этот сайт. Механика и цифры каждого проекта – в открытых разборах, без умолчаний."
+>
+  <article class="section">
+    <div class="wrap stack">
+      <h1>Проекты завода</h1>
+      <p>Завод работает на наших собственных проектах – и на этом сайте тоже. По каждому проекту мы выкладываем открытый разбор: что делали, что получилось, какие цифры.</p>
+      <div class="grid" style="--cols:2;--cols-m:1">
+        <article class="card"><h3>EV Sibir</h3><p>Автосервис гибридных авто в Новосибирске.</p><p><a href="https://tema-mail.github.io/razbory/">Разборы проекта →</a></p></article>
+        <article class="card"><h3>Баланс</h3><p>Сеть фитнес-клубов.</p><p><a href="https://tema-mail.github.io/razbory/">Разборы проекта →</a></p></article>
+        <article class="card"><h3>TEYES Sibir</h3><p>Установка мультимедиа Teyes, Новосибирск.</p><p><a href="https://tema-mail.github.io/razbory/">Разборы проекта →</a></p></article>
+        <article class="card hit"><h3>Этот сайт</h3><p>Витрину завода ведёт сам завод.</p><p><a href="/cases/own-site/">Живой кейс →</a></p></article>
+      </div>
+      <p>Кейсы клиентов выкладываем только с их «да».</p>
+      <div class="actions"><a class="btn" href="/contacts/">Разобрать мой сайт</a></div>
+    </div>
+  </article>
+</Layout>
