@@ -1,0 +1,157 @@
+---
+// Главная витрины AI Завода – вёрстка прототипа v3 (утверждён владельцем 28.11).
+// Тексты дословно из плана docs/marketing/2026-11-27-glavnaya.md и прототипа prototip/glavnaya.html.
+// Пометки владельцу (фото, цифры, Telegram, гарантия) – в HTML-комментариях, видимых на странице нет.
+import Layout from '../layouts/Layout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AI Завод',
+  url: 'https://xn--80aegbamtybgbg2atc.xn--p1ai/',
+  founder: { '@type': 'Person', name: 'Артём Галимов' }
+};
+---
+<Layout
+  title="AI Завод – готовый SEO-завод: статьи, код и поддержка"
+  description="Готовый SEO-завод: код системы, настройка под ваш сайт, поддержка и результаты открыто. Тексты проходят замер живости. Разбор до покупки – бесплатно."
+  schema={schema}
+>
+  <!-- 1. Первый экран. Место под фото (скрин календаря/замера) ждёт материал владельца:
+       при получении добавить в .hero вторую колонку с изображением и alt «Замер живости текста и календарь выходов статей». -->
+  <section class="section" id="hero">
+    <div class="wrap">
+      <div class="hero">
+        <div class="stack">
+          <p class="muted">для предпринимателей и маркетологов, которые устали платить SEO-щикам</p>
+          <h1>SEO-завод, который уже работает</h1>
+          <p>Не курс и не подрядчик «по промпту» – готовая система: статьи выходят сами, тексты не звучат как нейросеть, код остаётся у вас.</p>
+          <ul>
+            <li><b>код завода – ваш</b></li>
+            <li><b>каждый текст проходит замер живости</b> – ниже порога не выходит на сайт</li>
+            <li><b>результаты наших проектов открыты</b> – в разборах</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="#zayavka">Разобрать мой сайт</a>
+            <a class="btn ghost" href="#zayavka">Хочу спросить</a>
+          </div>
+          <p class="hint">Разбор – бесплатно, до покупки</p>
+          <p class="trust-line" style="border-top:0;margin-top:0;padding-top:0">10+ лет сайтами и своим бизнесом – разборы открыты</p>
+          <p class="muted" style="font-size:14px">Подробнее: <a href="/zavod/">как устроен завод</a> · <a href="/cases/own-site/">кейс этого сайта</a></p>
+        </div>
+      </div>
+      <p class="trust-line">10+ лет сайтами · завод работает на наших проектах · разборы с цифрами открыты</p>
+    </div>
+  </section>
+
+  <!-- 2. Три пути и четвёртый -->
+  <section class="section" id="puti">
+    <div class="wrap stack">
+      <h2>Что делать с контентом: три привычных пути и один рабочий</h2>
+      <div class="grid" style="--cols:4">
+        <article class="card"><h3>SEO-щик на абонентке</h3><p>Дорого, а что он делает, видно только по счёту.</p></article>
+        <article class="card"><h3>Курс по SEO</h3><p>Месяцами разбираться самому, на своих ошибках.</p></article>
+        <article class="card"><h3>Подрядчик «по промпту»</h3><p>Соберёт генератор и исчезнет после оплаты.</p></article>
+        <article class="card hit"><h3>Четвёртый путь</h3><p>Завод, который мы уже построили и ведём им свои проекты: система + настройка + поддержка, код остаётся у вас.</p></article>
+      </div>
+      <p>Четвёртый путь – не обещание, а работающая система; вся механика описана в открытых разборах.</p>
+    </div>
+  </section>
+
+  <!-- 3. Что внутри завода -->
+  <section class="section" id="vnutri">
+    <div class="wrap stack">
+      <h2>Что входит в завод</h2>
+      <ul>
+        <li><b>Код завода (Python)</b> – остаётся у вас, не аренда.</li>
+        <li><b>Настройка под ваш сайт</b>: спрос вашего рынка, карта страниц, красный список.</li>
+        <li><b>Статьи, которые не звучат как нейросеть</b>: замер живости баллом до 100 – ниже 70 текст не выходит на сайт.</li>
+        <li><b>Темы – по деньгам</b>: сначала то, что ближе к продающим страницам, потом частота.</li>
+        <li><b>Техника по утрам: «было – стало»</b> – съехавшее видно в тот же день.</li>
+        <li><b>Поддержка живыми людьми</b>, которые 10+ лет занимаются сайтами.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Доказательства. Три карточки-места под цифры (заявки / показы и охват / переходы) вставим, как владелец впишет цифры –
+       готовый блок лежит здесь в комментарии. Вымышленных значений на странице нет (правило «Клиентские страницы»). -->
+  <!--
+  <div class="lenta">
+    <article class="card"><div class="cifra"><b><ЦИФРА></b></div><h3>Заявки</h3></article>
+    <article class="card"><div class="cifra"><b><ЦИФРА></b></div><h3>Показы и охват</h3></article>
+    <article class="card"><div class="cifra"><b><ЦИФРА></b></div><h3>Переходы на сайт</h3></article>
+  </div>
+  -->
+  <section class="section" id="dokaz">
+    <div class="wrap stack">
+      <h2>Завод ведёт наши проекты – цифры здесь</h2>
+      <p>Завод ведёт EV Sibir, Баланс, TEYES Sibir и этот сайт. Цифры каждого проекта лежат в открытых разборах – считаем и показываем без умолчаний.</p>
+      <div class="actions"><a class="btn" href="https://tema-mail.github.io/razbory/">Смотреть разборы</a></div>
+    </div>
+  </section>
+
+  <!-- 5. Цена. Строку гарантии не ставим, пока владелец не выберет формулировку (метка была: возврат при отсутствии роста после разбора, как у Васина, или своя). -->
+  <section class="section" id="cena">
+    <div class="wrap stack">
+      <h2>Сколько стоит завод</h2>
+      <p>Одна цена – <b>49 900 ₽</b>, без таймеров и «только сегодня».</p>
+      <ul>
+        <li><b>Входит</b>: код завода, настройка под ваш сайт, уроки и гайды, поддержка, обновления</li>
+        <li><b>Расходы сверху</b>: подписка на ИИ и хостинг – от 2 000 ₽/мес на сайт, это ваши счета</li>
+        <li><b>До покупки</b> – бесплатный разбор: посмотрим ваш сайт и скажем, подходит ли завод</li>
+      </ul>
+      <div class="actions"><a class="btn" href="#zayavka">Вступить в завод</a></div>
+      <p class="hint">Нажав, оставляете заявку на вступление – сначала бесплатный разбор сайта, потом завод.</p>
+    </div>
+  </section>
+
+  <!-- 6. История Артёма. Фото и 2–3 факта пути добавит владелец: тогда поставить изображение с alt «Портрет Артёма Галимова – основателя AI Завода» рядом с текстом. -->
+  <section class="section" id="istoriya">
+    <div class="wrap stack">
+      <h2>Кто за этим стоит</h2>
+      <p>Я занимаюсь сайтами и своим бизнесом больше десяти лет. Контент был нашей же болью: платили, ждали, не видели результата. Построили завод – сначала для своих проектов, и только потом поняли, что это можно отдать. Ведём им EV Sibir, Баланс, TEYES Sibir.</p>
+      <p>Вся механика и цифры – в открытых разборах; пишем только о том, что проверили сами.</p>
+    </div>
+  </section>
+
+  <!-- 7. Заявка. Тестовая форма по решению владельца: при отправке показывает «Принято» и данные не отправляет.
+       При бое подключить приёмник (Telegram-бот или API панели) и вписать срок ответа и кто свяжется (метки были в прототипе). -->
+  <section class="section" id="zayavka">
+    <div class="wrap">
+      <form class="form" id="razbor-form">
+        <h2>Разбор вашего сайта – бесплатно и до покупки</h2>
+        <p>Оставляете сайт – смотрим нишу, спрос и сайт, отвечаем, чем завод вам поможет и чем не поможет. Без обязательств: если завод не подходит, скажем прямо.</p>
+        <label class="field">Имя<input name="name" autocomplete="name" required></label>
+        <label class="field">Адрес сайта<input name="site" inputmode="url" placeholder="vash-sait.ru" required></label>
+        <label class="field">Telegram<input name="telegram" placeholder="@username" required></label>
+        <label class="check"><input type="checkbox" id="agree" data-agree> <span>Согласен на обработку <a href="/privacy-policy/">персональных данных</a></span></label>
+        <div class="actions">
+          <button class="btn" type="submit" id="send" disabled>Разобрать мой сайт</button>
+        </div>
+        <p class="hint">После нажатия заявка уйдёт – ответим в Telegram, который вы указали.</p>
+        <div class="success" id="w-success">
+          <p><b>Принято.</b> Разбор вашего сайта начался.</p>
+          <p>Ответим в Telegram на «{ '@' }username», который вы указали.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Форма разбора: кнопка отпирается галочкой согласия; отправка тестовая – показываем «Принято» (решение владельца 28.11).
+  const form = document.getElementById('razbor-form') as HTMLFormElement | null;
+  if (form) {
+    const agree = form.querySelector('[data-agree]') as HTMLInputElement | null;
+    const send = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    const success = form.querySelector('.success') as HTMLElement | null;
+    if (agree && send) {
+      agree.addEventListener('change', () => { send.disabled = !agree.checked; });
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (success) success.classList.add('show');
+      if (send) send.disabled = true;
+    });
+  }
+</script>

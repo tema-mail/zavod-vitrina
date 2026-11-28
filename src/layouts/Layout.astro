@@ -1,0 +1,83 @@
+---
+// Общий каркас страниц витрины AI Завода.
+// Шрифт Inter – решение владельца 28.11 (как в пульте и кабинетах Завода).
+import '@fontsource/inter/cyrillic-400.css';
+import '@fontsource/inter/cyrillic-600.css';
+import '@fontsource/inter/cyrillic-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  schema?: object;
+}
+const { title, description, noindex = false, schema } = Astro.props;
+const canonicalPunycode = 'https://xn--80aegbamtybgbg2atc.xn--p1ai';
+const canonical = canonicalPunycode + Astro.url.pathname.replace(/\/index\.html$/, '/');
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+// Кнопка «Разобрать мой сайт»: на главной – к форме на этой же странице,
+// на остальных – на страницу заявки. «Хочу спросить» – тоже к форме, пока нет ссылки Telegram (метка в HTML-комментарии ниже).
+const ctaHref = isHome ? '#zayavka' : '/contacts/';
+const dom = 'сеоконтентзавод.рф';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {noindex && <meta name="robots" content="noindex,nofollow">}
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Завод">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <!-- og:image: обложку 1200×630 нарисуем и подключим отдельно (решение собрано, файл придёт позже) -->
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="/">AI Завод</a>
+      <span class="descr">AI Завод – система контента для сайта</span>
+      <!-- Ссылка Telegram появится здесь, как пришлёт владелец; пока «Хочу спросить» ведёт к форме с полем Telegram -->
+      <a class="btn ghost hide-m" href={ctaHref}>Хочу спросить</a>
+      <a class="btn" href={ctaHref}>Разобрать мой сайт</a>
+    </div>
+    <nav class="wrap site-nav">
+      <a href="/#puti">Пути и четвёртый</a>
+      <a href="/#vnutri">Что внутри</a>
+      <a href="/#dokaz">Цифры</a>
+      <a href="/#cena">Цена</a>
+      <a href="/#istoriya">Кто за этим</a>
+      <a href="/#zayavka">Разбор сайта</a>
+    </nav>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap stack">
+      <span><b>AI Завод</b> – система контента для сайта. Артём Галимов.</span>
+      <span class="muted">
+        <a href="/about/">О нас</a> · <a href="/privacy-policy/">Политика конфиденциальности</a> · <a href="/oferta/">Оферта</a>
+      </span>
+      <span class="muted small">© 2026 AI Завод · {dom}</span>
+    </div>
+  </footer>
+
+  <div class="sticky-actions">
+    <a class="btn" href={ctaHref}>Разобрать мой сайт</a>
+    <a class="btn ghost" href={ctaHref}>Хочу спросить</a>
+  </div>
+</body>
+</html>
