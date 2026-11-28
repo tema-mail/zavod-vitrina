@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Прототип – AI Завод, главная</title>
+<!-- SEO-задание: title из задания «AI Завод – сайт, который ведёт себя сам: статьи и выкладка автоматом» = 70 знаков, укорочен до 61:
+     «AI Завод – сайт, который ведёт себя сам: SEO-статьи автоматом». Description из задания = 166 знаков, укорочен до 160 (убрано слово «живые»).
+     Обе правки сверить с site-seo при сборке. -->
+<!-- kit.css вставляется целиком внутрь <style> (прототип – один файл, открывается без интернета) -->
+<style>
+/* Комплект чёрно-белого прототипа (маркетолог → site-prototype).
+   Прототип показывает смысл, текст, порядок и действие – не дизайн. Цвета только серые; дизайнер делает визуал после «да» владельца.
+   Блок: <section class="w-block" data-n="1" data-name="Первый экран" data-question="вопрос клиента" data-proof="опора"> */
+:root {
+  --ink: #141414; --muted: #5f5f5f; --line: #b9b9b9; --fill: #ececec; --fill2: #f6f6f6; --paper: #ffffff;
+  --note: #fff6c8; --note-line: #c9b44a; --ask: #7a1f1f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --wrap: 1180px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--font); }
+img { max-width: 100%; }
+a { color: var(--ink); }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.2vw, 46px); }
+h2 { font-size: clamp(22px, 3vw, 32px); }
+h3 { font-size: 18px; }
+p { margin: 0; }
+.w-wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.w-stack { display: grid; gap: 14px; }
+.w-muted { color: var(--muted); }
+
+/* Панель прототипа: переключатели «Логика» и «Комментарии» */
+.w-bar { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; font: 13px/1.3 var(--mono); }
+.w-bar .w-wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-block: 8px; }
+.w-bar b { font-weight: 600; }
+.w-bar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* Блок и его подпись логики */
+.w-block { border-top: 1px dashed var(--line); padding-block: 40px; position: relative; }
+.w-logic { display: none; font: 12.5px/1.45 var(--mono); background: var(--fill2); border: 1px solid var(--line); padding: 8px 10px; margin-bottom: 18px; }
+body.show-logic .w-logic { display: block; }
+.w-logic b { font-weight: 700; }
+.w-note { display: none; background: var(--note); border: 1px dashed var(--note-line); padding: 8px 10px; font-size: 13.5px; margin-top: 12px; }
+body.show-notes .w-note { display: block; }
+.w-note::before { content: "Дизайнеру: "; font-weight: 700; }
+.w-seo { display: none; font: 13px/1.5 var(--mono); background: #eef3ff; border: 1px solid #8aa0d6; padding: 12px 14px; margin: 12px auto; max-width: var(--wrap); }
+body.show-seo .w-seo { display: block; }
+.w-seo table { border-collapse: collapse; width: 100%; }
+.w-seo td { border-top: 1px solid #c9d4ee; padding: 4px 6px; vertical-align: top; }
+.w-seo td:first-child { white-space: nowrap; font-weight: 700; width: 1%; }
+.w-seo .bad { color: var(--ask); font-weight: 700; }
+.w-seo ul { margin: 0; padding-left: 18px; }
+.w-ask { color: var(--ask); font-weight: 600; background: #f7e9e9; padding: 0 4px; }
+
+/* Место под фото/видео/схему: роль, а не «картинка» */
+.w-media { background: repeating-linear-gradient(45deg, var(--fill), var(--fill) 10px, var(--fill2) 10px, var(--fill2) 20px);
+  border: 1px solid var(--line); min-height: 220px; display: grid; place-items: center; text-align: center; padding: 16px;
+  color: var(--muted); font-size: 14px; }
+.w-media::before { content: "▣ "; }
+.w-media.small { min-height: 120px; }
+
+/* Кнопки */
+.w-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink);
+  background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+.w-btn.ghost { background: transparent; color: var(--ink); }
+.w-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.w-hint { font-size: 13px; color: var(--muted); }
+
+/* Шапка */
+.w-header .w-wrap { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding-block: 12px; }
+.w-logo { border: 2px solid var(--ink); padding: 6px 10px; font-weight: 700; }
+.w-descr { font-size: 13.5px; color: var(--muted); max-width: 34ch; }
+.w-contacts-top { display: grid; gap: 2px; font-size: 14px; text-align: right; }
+.w-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; border-top: 1px solid var(--line); padding-block: 8px; }
+
+/* Первый экран */
+.w-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.w-hero ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.w-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Сетки и карточки */
+.w-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; }
+.w-card { border: 1px solid var(--line); padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.w-card .w-media { min-height: 140px; }
+.w-price { font-weight: 700; }
+
+/* Этапы */
+.w-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px; counter-reset: st; }
+.w-steps li { border: 1px solid var(--line); padding: 14px; counter-increment: st; display: grid; gap: 6px; }
+.w-steps li::before { content: counter(st); font-weight: 700; font-size: 22px; }
+
+/* Таблица */
+.w-table-wrap { overflow-x: auto; }
+.w-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.w-table th, .w-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.w-table th { background: var(--fill2); }
+
+/* FAQ */
+.w-faq details { border: 1px solid var(--line); padding: 12px 14px; }
+.w-faq details + details { border-top: 0; }
+.w-faq summary { font-weight: 600; cursor: pointer; }
+
+/* Форма */
+.w-form { border: 2px solid var(--ink); padding: 18px; display: grid; gap: 12px; max-width: 520px; }
+.w-field { display: grid; gap: 4px; font-size: 14px; }
+.w-field input, .w-field select { min-height: 44px; border: 1px solid var(--ink); padding: 0 10px; font: inherit; background: #fff; }
+/* длинный вариант в select не распирает форму на телефоне (18.11.2026: вылезало на 8 px при 390) */
+.w-form > *, .w-field { min-width: 0; }
+.w-field input, .w-field select { width: 100%; max-width: 100%; }
+.w-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+
+/* Полоса призыва */
+.w-cta { background: var(--fill); padding: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+/* Плашка призыва между блоками: section.w-block.w-cta-strip с одной строкой предложения и кнопкой или мини-формой (карточка prizyv-mezhdu-blokami) */
+.w-block.w-cta-strip { padding-block: 16px; }
+.w-cta-strip .w-cta { padding: 14px 18px; }
+.w-cta-strip .w-cta p { margin: 0; font-weight: 600; }
+
+/* Состояние формы после отправки (карточка stranica-spasibo-sleduyushchiy-shag): видно по переключателю «После отправки» */
+.w-success { display: none; border: 2px dashed var(--ink); padding: 14px; background: var(--fill); }
+.w-success p { margin: 0 0 6px; }
+body.show-success .w-success { display: block; }
+
+/* Подвал */
+.w-footer { background: var(--fill2); border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px; }
+
+/* Липкая панель действий на телефоне */
+.w-sticky { display: none; }
+header.w-block { padding-block: 0; border-top: 0; }
+header.w-block > .w-logic { margin: 8px auto; max-width: var(--wrap); }
+
+@media (max-width: 760px) {
+  .w-hide-m { display: none !important; }
+  /* Мобильная шапка: логотип, короткий дескриптор и «Меню»; звонок и мессенджеры – в липкой панели снизу */
+  .w-header .w-wrap { flex-wrap: nowrap; padding-block: 8px; gap: 10px; }
+  .w-header .w-contacts-top, .w-header .w-wrap > .w-btn, .w-nav { display: none !important; }
+  .w-header .w-descr { font-size: 12px; line-height: 1.3; }
+  .w-header > div.w-wrap:has(> .w-logo)::after { content: "☰ Меню"; margin-left: auto; border: 1px solid var(--ink); padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+  .w-hero .w-media, .w-block[data-n="1"] .w-media:first-of-type { min-height: 160px; }
+  .w-bar .w-wrap { padding-block: 4px; gap: 4px 10px; font-size: 11px; }
+  .w-hero { grid-template-columns: 1fr; }
+  .w-grid { grid-template-columns: repeat(var(--cols-m, 2), minmax(0, 1fr)); }
+  .w-steps { grid-template-columns: 1fr; }
+  .w-contacts-top { text-align: left; }
+  .w-block { padding-block: 28px; }
+  .w-sticky { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: #fff; border-top: 1px solid var(--line); }
+  body { padding-bottom: 72px; }
+}
+@media (max-width: 420px) { .w-grid.one-m { grid-template-columns: 1fr; } }
+
+/* Дополнения страницы zavod-vitrina (kit.css не менялся): */
+.only-m { display: none; }
+@media (max-width: 760px) { .only-m { display: block; } }
+/* Живые цифры первого экрана: полоса из трёх чисел, моноширинные */
+.w-cifry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.w-cifry b { font: 700 24px/1.1 var(--mono); display: block; }
+.w-cifry span { font-size: 13px; color: var(--muted); }
+/* Лента карточек: на десктопе все в ряд, на 390 – свайп с краем следующей карточки */
+.w-lenta { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+.w-lenta > * { flex: 1 1 0; min-width: 0; scroll-snap-align: start; }
+@media (max-width: 760px) { .w-lenta > * { flex: 0 0 82%; min-width: 0; } }
+/* Правило mobilka «подписи не мельче 13 px»: дескриптор шапки в kit.css на телефоне 12 px – поднят до 13 px */
+@media (max-width: 760px) { .w-header .w-descr { font-size: 13px; } }
+</style>
+<!-- Виджеты страницы (окна, ярлычок, боковая панель мессенджеров, нижняя панель телефона) – модуль tema-mail/vidzhety.
+     Набор под страницу – по справочнику ~/.claude/skills/marketolog/references/vidzhety-spravochnik.md. Чтобы включить – раскомментировать
+     это и блок «Виджеты: подключение» в конце страницы, положить рядом vidzhety-glavnaya.json. Образец – ~/Sites/sayty-agent/prototipy/gaz-mag/.
+<link rel="stylesheet" href="https://tema-mail.github.io/vidzhety/vidzhety.css">
+<style>
+:root { --w-accent: #141414; --w-accent-2: #5f5f5f; --w-radius: 6px; --w-wa: #3d3d3d; --w-tg: #3d3d3d; --w-max: #3d3d3d; }
+body.vz-has-sticky .w-sticky { display: none !important; }
+</style>
+-->
+</head>
+<body>
+<div class="w-bar"><div class="w-wrap">
+  <b>Прототип · AI ЗАВОД · ГЛАВНАЯ · версия 28.11.2026</b>
+  <label><input type="checkbox" id="t-logic"> Логика блоков</label>
+  <label><input type="checkbox" id="t-notes"> Комментарии дизайнеру</label>
+  <label><input type="checkbox" id="t-seo"> SEO страницы</label>
+  <label><input type="checkbox" id="t-success"> После отправки</label>
+  <span>Меток «запросить»: <b id="ask-count">0</b></span>
+</div></div>
+
+<!-- SEO-задание страницы от site-seo: показывается переключателем «SEO страницы»; title до 65 знаков, description до 160.
+     Разметку (Organization, FAQPage) и OG описываем текстом – реальный JSON-LD ставит разработчик при сборке сайта. -->
+<script type="application/json" id="w-seo">{"title": "AI Завод – сайт, который ведёт себя сам: SEO-статьи автоматом", "description": "Завод пишет статьи по реальному спросу, проверяет факты и выкладывает сам: первые 5 статей с вашим «да», цифры открыто, отчёт недели с голосом. От 15 000 ₽/мес.", "h1": "Сайт, который ведёт себя сам", "zapros": "сайт который продвигает себя сам + автоматический seo контент", "schema": "Organization (имя, сайт, логотип) + FAQPage для «Частых сомнений»; OG: og:title, og:description, og:image – [запросить: og-обложка 1200×630]; canonical https://сеоконтентзавод.рф/", "links": ["/zavod/ – механика Завода (SEO-перелинковка с первого экрана; в прототипе «Как это работает» ведёт якорем к блоку 3 – решить при сборке)", "/cases/own-site/ – кейс с цифрами (блок 6 и состояние «после отправки»)", "/demo-kabinet/ – демо-кабинет (блок 5; сама страница noindex, ссылка индексируется)", "/contacts/ – заявка (SEO; в плане кнопка тарифа ведёт на форму этой страницы)"]}</script>
+<div class="w-seo" id="w-seo-box"></div>
+
+<header class="w-header w-block" data-n="0" data-name="Шапка" data-question="Где вы и как с вами связаться?" data-proof="Telegram для связи и заявок, телефон; сайт – витрина Завода с открытыми цифрами">
+  <div class="w-wrap">
+    <span class="w-logo">AI Завод</span>
+    <span class="w-descr">Ведение сайта конвейером: статьи по спросу, проверка фактов, выкладка. Витрина проекта с открытыми цифрами.</span>
+    <span class="w-contacts-top"><a href="#">Написать в Telegram</a><span class="w-muted">Телефон: <span class="w-ask">[запросить: телефон для звонка – или только Telegram]</span></span></span>
+    <a class="w-btn" href="#zayavka">Заявка и демо</a>
+  </div>
+  <nav class="w-wrap w-nav"><a href="#konveer">Конвейер</a><a href="#kontrol">Контроль</a><a href="#kabinet">Кабинет</a><a href="#keys">Кейс</a><a href="#tarif">Цена</a><a href="#about">О себе</a><a href="#zayavka">Заявка</a></nav>
+</header>
+<!-- Ссылку «Написать в Telegram» в шапке подставить после ответа владельца; телефон – из той же метки. -->
+
+<main>
+<!-- data-next по задаче главного: дословно равен data-question следующего блока. Колонка «Следующий вопрос» в плане (27.11)
+     с вопросом следующего блока не совпадает (7 расхождений) – вернуть маркетологу на сверку, подгонять текст не стали. -->
+  <section class="w-block" id="hero" data-mob="ekran" data-n="1" data-name="Первый экран" data-question="Это правда автомат или очередное обещание агентства?" data-proof="Живые цифры Завода срезом 27.11: 3 клиента в панели, 229 выполненных задач конвейера, 134 публикации у Баланса; ворота «да»" data-next="Почему мой контент не растёт?">
+    <div class="w-wrap">
+      <div class="w-hero">
+        <div class="w-stack">
+          <div>Сайт, который продвигает себя сам, – для владельцев сайтов и SEO, кто платит агентствам за редкие статьи</div>
+          <h1>Сайт, который ведёт себя сам</h1>
+          <p>AI Завод сам пишет статьи по реальному спросу, проверяет факты и выкладывает на сайт – без агентства и без команды разработчиков.</p>
+          <ul>
+            <li><b>6 станций конвейера</b> от спроса до выкладки</li>
+            <li><b>первые 5 статей с вашим «да»</b>, дальше окно 24 часа</li>
+            <li><b>живые цифры на этой же странице</b>, без ретуши</li>
+          </ul>
+          <div class="w-cifry">
+            <div><b>3</b><span>клиента в панели</span></div>
+            <div><b>229</b><span>выполненных задач конвейера</span></div>
+            <div><b>134</b><span>публикации у Баланса</span></div>
+          </div>
+          <span class="w-muted" style="font-size:13px">срез 27.11, живой JSON – этап 4</span>
+          <div class="w-actions"><a class="w-btn" href="#">Заявка и демо в Telegram</a><a class="w-btn ghost" href="#konveer">Как это работает ↓</a></div>
+          <p class="w-hint">Кнопка откроет чат Telegram – задать вопрос и увидеть демо можно сразу: <span class="w-ask">[запросить: ссылку на Telegram]</span></p>
+        </div>
+        <div class="w-media" data-alt="Сайт который продвигает себя сам: пульт Завода – станции конвейера и выполненные задачи, срез 27.11">Скрин пульта Завода со станциями и задачами – доказывает, что конвейер работает прямо сейчас. <span class="w-ask">[запросить: скрин пульта с реальными задачами]</span></div>
+      </div>
+      <p class="w-note">Режим «ekran» по плану: скрин пульта по нажатию открывается на весь экран (как инструмент), закрытие – крестик или тап мимо.</p>
+      <p class="w-note">Живые цифры – один блок-полоса, цифры моноширинные, подпись «срез 27.11, живой JSON – этап 4». После этапа 4 полоса питается живым JSON.</p>
+      <p class="w-note">Тон: без стоковых улыбок; иконки – только функциональные. Виджеты страницы: липкая панель «Написать в Telegram / Позвонить» на телефоне и мультикнопка мессенджеров (Telegram, телефон) на десктопе. Почему так: справочник виджетов, раздел «услуги» – окно по таймеру и на уходе не ставим на странице с поисковым трафиком, а лид-магнит уже в блоках (демо-кабинет, живой кейс).</p>
+    </div>
+  </section>
+
+  <section class="w-block" data-mob="vniz" data-n="2" data-name="Боль" data-question="Почему мой контент не растёт?" data-proof="4 статьи в месяц от агентства не дают темпа; контент работает, когда выходит регулярно и по реальному спросу" data-next="Что конкретно автомат делает?">
+    <div class="w-wrap w-stack">
+      <h2>Четыре статьи в месяц не разгоняют сайт</h2>
+      <p>Контент работает темпом: спрос снят, тема под запрос, статья вышла, ссылка внутрь проставлена – каждую неделю, без напоминаний и догоняющих звонков агентству. Разовая партия из четырёх текстов за 30–60 тысяч не даёт темпа: пока вы их согласуете, спрос уже сместился. <span class="w-ask">[запросить: подтверждённая цена рынка от Артёма – ставим вилку только если подтверждает]</span></p>
+    </div>
+  </section>
+
+  <section class="w-block" id="konveer" data-mob="akkordeon" data-n="3" data-name="Конвейер" data-question="Что конкретно автомат делает?" data-proof="6 станций: спрос (XMLRiver) → карта страниц → статья → оживление текста → проверка фактов и красного списка → выкладка" data-next="А если статья плохая? Кто отвечает?">
+    <div class="w-wrap w-stack">
+      <h2 data-h2-ok="H2 дословно из плана и SEO-задания; «от спроса до выкладки» – буквальный диапазон станций конвейера, не метафора">Шесть станций – от спроса до выкладки</h2>
+      <!-- Десктоп: горизонтальная цепочка станций -->
+      <ol class="w-steps w-hide-m" style="--cols:6">
+        <li><b>Спрос</b><span>снимаем Wordstat и выдачу через XMLRiver, группируем фразы</span></li>
+        <li><b>Карта страниц</b><span>какие страницы завести и какие обновить – без дорвеев</span></li>
+        <li><b>Статья</b><span>текст под интент, факты клиента из базы, без выдуманных процентов</span></li>
+        <li><b>Оживление</b><span>текст и картинки проходят humanayzer, без клише ИИ-текста</span></li>
+        <li><b>Проверка</b><span>факты против базы, красный список сайта, близнецы-дубли</span></li>
+        <li><b>Выкладка</b><span>git-адаптер или Тильда, календарь, ссылка на готовое</span></li>
+      </ol>
+      <!-- Телефон 390: аккордеон по плану, первый пункт открыт, ответы в HTML -->
+      <div class="only-m w-faq">
+        <details open><summary>1. Спрос</summary><p>снимаем Wordstat и выдачу через XMLRiver, группируем фразы</p></details>
+        <details><summary>2. Карта страниц</summary><p>какие страницы завести и какие обновить – без дорвеев</p></details>
+        <details><summary>3. Статья</summary><p>текст под интент, факты клиента из базы, без выдуманных процентов</p></details>
+        <details><summary>4. Оживление</summary><p>текст и картинки проходят humanayzer, без клише ИИ-текста</p></details>
+        <details><summary>5. Проверка</summary><p>факты против базы, красный список сайта, близнецы-дубли</p></details>
+        <details><summary>6. Выкладка</summary><p>git-адаптер или Тильда, календарь, ссылка на готовое</p></details>
+      </div>
+      <div class="w-media" data-alt="Схема конвейера одной строкой: шесть станций от спроса до выкладки">Схема конвейера одной строкой – показывает путь статьи от спроса до выкладки. <span class="w-ask">[запросить: скрин или экспорт из страницы схемы завода]</span></div>
+      <p class="w-note">Станции: горизонтальная цепочка на десктопе, аккордеон на 390. Бюджет XMLRiver в строку станции «Спрос»: <span class="w-ask">[запросить: подтверждённая формулировка бюджета XMLRiver для клиента]</span></p>
+    </div>
+  </section>
+
+  <section class="w-block" id="kontrol" data-mob="vniz" data-n="4" data-name="Ворота и контроль" data-question="А если статья плохая? Кто отвечает?" data-proof="Первые 5 статей с вашим «да», потом окно 24 часа; откат выложенной кнопкой; красный список сайта; аварии – сразу в Telegram" data-next="Что я вижу и чем управляю?">
+    <div class="w-wrap w-stack">
+      <h2>Ваше «да» стоит в конвейере по умолчанию</h2>
+      <p>Первые 5 статей выходят только с вашим «да». Дальше – окно 24 часа, которое вы закрываете одной кнопкой; «Стоп» останавливает конвейер сразу. Выложенное можно откатить. Красный список сайта – что нельзя обещать и про что нельзя писать – зашит в проверку. Если выкладка упала, мне и Еве уходит сообщение сразу.</p>
+    </div>
+  </section>
+
+  <section class="w-block" id="kabinet" data-mob="vniz" data-n="5" data-name="Кабинет клиента" data-question="Что я вижу и чем управляю?" data-proof="Кабинет: статьи со статусами, календарь, отчёт недели с голосом, ваш ключ нейросети – ваши деньги" data-next="Кто проверял на живом сайте?">
+    <div class="w-wrap w-stack">
+      <h2>Кабинет, где виден каждый шаг</h2>
+      <p>Статьи со статусами, календарь выходов, отчёт недели с голосовым итогом. Ваш ключ нейросети – ваш счёт: расходы OpenRouter или Claude идут по вашему ключу, мы их не размножаем. Демо-кабинет на честных тестовых данных – отдельная страница, закрытая от поиска.</p>
+      <div class="w-media" data-alt="Кабинет клиента: статьи со статусами, календарь выходов, отчёт недели с голосовым итогом">Скрин кабинета клиента – доказывает, что каждый шаг виден заказчику. <span class="w-ask">[запросить: скрин кабинета с согласия клиента или из демо]</span></div>
+      <div class="w-actions"><a class="w-btn ghost" href="/demo-kabinet/">Смотреть демо-кабинет</a></div>
+      <p class="w-note">Кнопка ведёт на /demo-kabinet/ после сборки демо; сама страница noindex, ссылка индексируется (SEO-задание).</p>
+    </div>
+  </section>
+
+  <section class="w-block" id="keys" data-mob="vniz" data-n="6" data-name="Живой кейс" data-question="Кто проверял на живом сайте?" data-proof="Этот сайт продвигает себя сам: цифры GSC и Метрики открыто, срез каждую неделю на /cases/own-site/" data-next="Где тут подвох?">
+    <div class="w-wrap w-stack">
+      <h2>Этот сайт продвигает себя сам</h2>
+      <p>Сайт, который вы читаете, ведёт сам Завод: темы из спроса, статьи конвейером, выкладка автоматом. Цифры – GSC и Метрика – открыты на странице кейса, срез каждую неделю. Это мои проекты, а не кейсы клиентов – как говорит тот, у кого мы учились упаковке. <span class="w-ask">[запросить: формулировку про Васина согласовать – упоминать ли]</span></p>
+      <div class="w-actions"><a class="w-btn ghost" href="/cases/own-site/">Смотреть цифры</a></div>
+    </div>
+  </section>
+
+  <section class="w-block" data-mob="akkordeon" data-n="7" data-name="Частые сомнения" data-question="Где тут подвох?" data-proof="4 честных ответа: топ-1 не обещаем; накрутки нет и не будет; тексты пишут Claude/Codex, проверка и выкладка – конвейером; не понравилась статья – правки или откат" data-next="Сколько и за что?">
+    <div class="w-wrap w-stack w-faq">
+      <h2>Частые сомнения</h2>
+      <details open><summary>Вы гарантируете топ-1?</summary><p>Нет. Топ-1 не обещает никто честный; обещаем темп, спрос и открытие цифр.</p></details>
+      <details><summary>Вы накручиваете поведенческие?</summary><p>Нет и не будем: это прямой путь под фильтры.</p></details>
+      <details><summary>Кто пишет тексты?</summary><p>Claude и Codex по ключу клиента, проверка фактов и выкладка – конвейер Завода.</p></details>
+      <details><summary>Статья не понравилась?</summary><p>Правки по вашему замечанию или откат; у каждой статьи статус в кабинете.</p></details>
+      <p class="w-note">Нативный details, без скриптов; первый пункт открыт. При сборке – разметка FAQPage (в SEO-слое).</p>
+    </div>
+  </section>
+
+  <section class="w-block" id="tarif" data-mob="vniz" data-n="8" data-name="Тариф" data-question="Сколько и за что?" data-proof="От 15 000 ₽/мес за ведение одного сайта: статьи по спросу, выкладка, отчёт недели с голосом, кабинет; точная цена после разбора сайта" data-next="Кто это делает?">
+    <div class="w-wrap w-stack">
+      <h2>От 15 000 ₽ в месяц за сайт</h2>
+      <p>Входит: ведение конвейера, статьи по спросу, выкладка, кабинет, отчёт недели с голосом.</p>
+      <p>Не входит: создание сайта с нуля (отдельно), платные съёмы сверх бюджета (согласуем).</p>
+      <p>Точная цена – после разбора вашего сайта: спрос, карта, объём. <span class="w-ask">[запросить: подтверждение вилки от Артёма]</span></p>
+      <div class="w-actions"><a class="w-btn" href="#zayavka">Узнать точную цену</a></div>
+    </div>
+  </section>
+
+  <section class="w-block" id="about" data-mob="lenta" data-n="9" data-name="О себе" data-question="Кто это делает?" data-proof="Артём Галимов, завёл Завод на своих проектах: EV Sibir, Баланс, TEYES Sibir; разборы с открытыми цифрами на razbory" data-next="Как начать?">
+    <div class="w-wrap w-stack">
+      <h2>Артём Галимов</h2>
+      <p>Построил Завод на своих проектах – EV Sibir, Баланс, TEYES Sibir – и веду их этим же Заводом. Разборы механики и цифры выкладываю открыто на <a href="https://tema-mail.github.io/razbory/">tema-mail.github.io/razbory</a>. Этот сайт – четвёртый проект Завода, кейс растёт на ваших глазах. <span class="w-ask">[запросить: фото Артёма, согласие на имя в открытом виде]</span></p>
+      <div class="w-media" data-alt="Портрет Артёма Галимова – владелец AI Завода">Портрет Артёма – лицо владельца, доказывает, что у сервиса есть конкретный человек. <span class="w-ask">[запросить: фото, роль – лицо владельца]</span></div>
+      <!-- w-table-wrap рядом с w-lenta: класс-исключение проверки горизонтальной прокрутки – лента скроллится внутри себя, страница нет -->
+      <div class="w-lenta w-table-wrap">
+        <article class="w-card"><h3>EV Sibir</h3><p>Проект Завода, разбор и цифры – на razbory</p></article>
+        <article class="w-card"><h3>Баланс</h3><p>Проект Завода; 134 публикации – срез 27.11</p></article>
+        <article class="w-card"><h3>TEYES Sibir</h3><p>Проект Завода, разбор и цифры – на razbory</p></article>
+        <article class="w-card"><h3>Этот сайт</h3><p>Четвёртый проект Завода, кейс растёт на ваших глазах</p></article>
+      </div>
+      <span class="only-m w-muted" style="font-size:13px">1 / 4 – свайп, край следующей карточки виден</span>
+      <p class="w-note">На 390 лента карточек проектов вбок (data-mob lenta): карточка 82 % ширины, виден край следующей, счётчик «1 / 4». На десктопе – 4 карточки в ряд. Подписи карточек – только из фактов плана, по проектам ничего не выдумывать.</p>
+    </div>
+  </section>
+
+  <section class="w-block" id="zayavka" data-mob="vniz" data-n="10" data-name="Заявка" data-question="Как начать?" data-proof="Форма: имя, сайт, Telegram; галочка согласия; ответ – сколько готовим разбор сайта">
+    <div class="w-wrap">
+      <form class="w-form" onsubmit="event.preventDefault()">
+        <h2>Разберём ваш сайт</h2>
+        <p>После заявки скажем, за сколько готовим разбор вашего сайта: <span class="w-ask">[запросить: срок ответа]</span></p>
+        <label class="w-field">Имя<input id="f-name" autocomplete="name"></label>
+        <label class="w-field">Адрес сайта<input id="f-site" inputmode="url" placeholder="vash-sait.ru"></label>
+        <label class="w-field">Telegram<input id="f-tg" placeholder="@username"></label>
+        <label class="w-check"><input type="checkbox" id="f-agree" data-agree> <span>Согласен на обработку <a href="#">персональных данных</a> – согласие отдельным документом добавит разработчик при сборке (152-ФЗ)</span></label>
+        <button class="w-btn" id="f-send" type="submit" disabled>Отправить заявку</button>
+        <p class="w-hint">После нажатия заявка уйдёт, и придёт ответ: <span class="w-ask">[запросить: кто и когда свяжется, срок ответа]</span></p>
+        <!-- Что человек видит после отправки: 4 строки, срок – только от владельца -->
+        <div class="w-success">
+          <p><b>Заявка принята.</b></p>
+          <p>Кто и когда свяжется: <span class="w-ask">[запросить: кто и когда свяжется, срок ответа]</span></p>
+          <p>Срочно – написать в Telegram или позвонить: <span class="w-ask">[запросить: телефон для срочной связи или ссылку на Telegram]</span></p>
+          <p>Что подготовить: <span class="w-ask">[запросить: что подготовить к разбору – домен и доступы?]</span> Пока ждёте – живой кейс: <a href="/cases/own-site/">цифры этого сайта</a>.</p>
+        </div>
+      </form>
+      <p class="w-note">Форма узкая, одна колонка, поле 16 px, на телефоне кнопка в липкой панели. Поле 16 px – чтобы iOS не зумил при вводе.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="w-footer"><div class="w-wrap w-stack">
+  <span><b>AI Завод</b> – ведение сайта конвейером. Артём Галимов.</span>
+  <span>Контакты, реквизиты, ссылки на политику, согласие и cookie – подставит разработчик при сборке; канал связи – Telegram, телефон после запроса владельца.</span>
+</div></footer>
+
+<div class="w-sticky"><a class="w-btn" href="#">Написать в Telegram</a><a class="w-btn ghost" href="#">Позвонить</a></div>
+<!-- Ссылки липкой панели подставить при сборке: Telegram – из ответа владельца, телефон – из метки в шапке (или панель станет одной кнопкой Telegram). -->
+
+<script>
+// Переключатели прототипа и подпись логики над каждым блоком (по умолчанию скрыто).
+document.querySelectorAll('.w-block').forEach(function (b) {
+  var d = b.dataset, el = document.createElement('div');
+  el.className = 'w-logic';
+  el.innerHTML = '<b>Блок ' + (d.n || '?') + ' · ' + (d.name || '') + '</b><br>Вопрос клиента: ' + (d.question || '–') + '<br>Опора: ' + (d.proof || '–') + (d.next ? '<br>Дальше спросит: ' + d.next : '');
+  if (b.tagName === 'HEADER') b.prepend(el); else (b.querySelector('.w-wrap') || b).prepend(el);
+});
+document.getElementById('t-logic').addEventListener('change', function (e) { document.body.classList.toggle('show-logic', e.target.checked); });
+document.getElementById('t-notes').addEventListener('change', function (e) { document.body.classList.toggle('show-notes', e.target.checked); });
+document.getElementById('t-seo').addEventListener('change', function (e) { document.body.classList.toggle('show-seo', e.target.checked); });
+document.getElementById('t-success').addEventListener('change', function (e) { document.body.classList.toggle('show-success', e.target.checked); });
+(function () {
+  var src = document.getElementById('w-seo'), box = document.getElementById('w-seo-box');
+  if (!src || !box) return;
+  var d = JSON.parse(src.textContent), esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  var len = function (t, max) { return ' <span class="' + (t.length > max ? 'bad' : '') + '">(' + t.length + ' / ' + max + ')</span>'; };
+  var heads = [].map.call(document.querySelectorAll('main h1, main h2, header h1'), function (h) { return '<li>' + h.tagName + ' – ' + esc(h.textContent.trim()) + '</li>'; }).join('');
+  var alts = [].map.call(document.querySelectorAll('.w-media[data-alt]'), function (m) { return '<li>' + esc(m.dataset.alt) + '</li>'; }).join('');
+  box.innerHTML = '<table><tr><td>title</td><td>' + esc(d.title) + len(d.title, 65) + '</td></tr><tr><td>description</td><td>' + esc(d.description) + len(d.description, 160) +
+    '</td></tr><tr><td>запрос</td><td>' + esc(d.zapros || '–') + '</td></tr><tr><td>заголовки</td><td><ul>' + heads + '</ul></td></tr><tr><td>alt</td><td><ul>' + (alts || '<li>–</li>') +
+    '</ul></td></tr><tr><td>разметка</td><td>' + esc(d.schema || '–') + '</td></tr><tr><td>ссылки</td><td><ul>' + (d.links || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></td></tr></table>';
+})();
+document.getElementById('ask-count').textContent = document.querySelectorAll('.w-ask').length;
+// Любая форма: галочка data-agree включает кнопку отправки своей формы.
+document.querySelectorAll('form').forEach(function (f) {
+  var a = f.querySelector('[data-agree]'), btn = f.querySelector('button[type="submit"], button:not([type])');
+  if (a && btn) a.addEventListener('change', function () { btn.disabled = !a.checked; });
+});
+</script>
+<!-- Виджеты: подключение (раскомментировать вместе с блоком в head; набор виджетов – в комментарии дизайнеру блока 1).
+<div data-vidzhety data-src="vidzhety-glavnaya.json"></div>
+<script src="https://tema-mail.github.io/vidzhety/vidzhety.js"></script>
+-->
+</body>
+</html>
