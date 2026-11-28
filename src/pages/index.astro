@@ -3,6 +3,7 @@
 // Тексты дословно из плана docs/marketing/2026-11-27-glavnaya.md и прототипа prototip/glavnaya.html.
 // Пометки владельцу (фото, цифры, Telegram, гарантия) – в HTML-комментариях, видимых на странице нет.
 import Layout from '../layouts/Layout.astro';
+import FormaRazbora from '../components/FormaRazbora.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -118,40 +119,7 @@ const schema = {
        При бое подключить приёмник (Telegram-бот или API панели) и вписать срок ответа и кто свяжется (метки были в прототипе). -->
   <section class="section" id="zayavka">
     <div class="wrap">
-      <form class="form" id="razbor-form">
-        <h2>Разбор вашего сайта – бесплатно и до покупки</h2>
-        <p>Оставляете сайт – смотрим нишу, спрос и сайт, отвечаем, чем завод вам поможет и чем не поможет. Без обязательств: если завод не подходит, скажем прямо.</p>
-        <label class="field">Имя<input name="name" autocomplete="name" required></label>
-        <label class="field">Адрес сайта<input name="site" inputmode="url" placeholder="vash-sait.ru" required></label>
-        <label class="field">Telegram<input name="telegram" placeholder="@username" required></label>
-        <label class="check"><input type="checkbox" id="agree" data-agree> <span>Согласен на обработку <a href="/privacy-policy/">персональных данных</a></span></label>
-        <div class="actions">
-          <button class="btn" type="submit" id="send" disabled>Разобрать мой сайт</button>
-        </div>
-        <p class="hint">После нажатия заявка уйдёт – ответим в Telegram, который вы указали.</p>
-        <div class="success" id="w-success">
-          <p><b>Принято.</b> Разбор вашего сайта начался.</p>
-          <p>Ответим в Telegram на «{ '@' }username», который вы указали.</p>
-        </div>
-      </form>
+      <FormaRazbora />
     </div>
   </section>
 </Layout>
-
-<script>
-  // Форма разбора: кнопка отпирается галочкой согласия; отправка тестовая – показываем «Принято» (решение владельца 28.11).
-  const form = document.getElementById('razbor-form') as HTMLFormElement | null;
-  if (form) {
-    const agree = form.querySelector('[data-agree]') as HTMLInputElement | null;
-    const send = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
-    const success = form.querySelector('.success') as HTMLElement | null;
-    if (agree && send) {
-      agree.addEventListener('change', () => { send.disabled = !agree.checked; });
-    }
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (success) success.classList.add('show');
-      if (send) send.disabled = true;
-    });
-  }
-</script>
