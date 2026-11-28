@@ -75,13 +75,14 @@ try {
     title: document.title,
     desc: document.querySelector('meta[name="description"]')?.content || '',
     canonical: document.querySelector('link[rel="canonical"]')?.href || '',
-    h1: [...document.querySelectorAll('h1')].map((h) => h.textContent.trim()),
+    h1: [...document.querySelectorAll('h1')].map((h) => { const c = h.cloneNode(true); c.querySelectorAll('br').forEach((br) => br.replaceWith(' ')); return c.textContent.trim(); }),
     ld: !!document.querySelector('script[type="application/ld+json"]'),
     faq: document.body.innerHTML.toLowerCase().includes('faqpage')
   }));
   seo.title === TITLE && seo.title.length <= 65 ? ok(`title точная строка (${seo.title.length} зн ≤65)`) : bad('title', seo.title);
   seo.desc === DESC && seo.desc.length <= 160 ? ok(`description точная строка (${seo.desc.length} зн ≤160)`) : bad('description', seo.desc.slice(0, 60));
   seo.canonical.startsWith('https://xn--80aegbamtybgbg2atc.xn--p1ai') ? ok(`canonical punycode ${seo.canonical}`) : bad('canonical', seo.canonical);
+  seo.h1 = seo.h1.map((t) => t.replace(/\s+/g, ' ').trim());
   seo.h1.length === 1 && seo.h1[0] === 'SEO-завод, который уже работает' ? ok('h1 единственный, по SEO-заданию') : bad('h1', seo.h1.join(' | '));
   seo.ld ? ok('Organization JSON-LD есть') : bad('Organization JSON-LD');
   !seo.faq ? ok('FAQPage нет – по SEO-заданию') : bad('FAQPage найден, а блока нет');
@@ -103,7 +104,7 @@ try {
   await home.fill('input[name="telegram"]', '@test');
   await send.click();
   await home.waitForTimeout(200);
-  (await home.locator('.success.show').count()) === 1 ? ok('тестовый успех показан') : bad('успех не показан');
+  (await home.locator('.form__success.show').count()) === 1 ? ok('тестовый успех показан') : bad('успех не показан');
   reqs2.length === 0 ? ok('форма никуда не шлёт (тест)') : bad('форма шлёт наружу', reqs2.join(', '));
   await home.close();
 

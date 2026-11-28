@@ -1,7 +1,6 @@
 ---
-// Главная витрины AI Завода – вёрстка прототипа v3 (утверждён владельцем 28.11).
-// Тексты дословно из плана docs/marketing/2026-11-27-glavnaya.md и прототипа prototip/glavnaya.html.
-// Пометки владельцу (фото, цифры, Telegram, гарантия) – в HTML-комментариях, видимых на странице нет.
+// Главная витрины AI Завода – стилистика deford.ru (референс владельца), тексты дословно из прототипа v3.
+// Служебных слоёв нет; места под материал владельца – в HTML-комментариях.
 import Layout from '../layouts/Layout.astro';
 import FormaRazbora from '../components/FormaRazbora.astro';
 
@@ -12,114 +11,234 @@ const schema = {
   url: 'https://xn--80aegbamtybgbg2atc.xn--p1ai/',
   founder: { '@type': 'Person', name: 'Артём Галимов' }
 };
+const arrow = 'M1.5 11.5 11 2M4.5 1.5H11.5V8.5';
 ---
 <Layout
   title="AI Завод – готовый SEO-завод: статьи, код и поддержка"
   description="Готовый SEO-завод: код системы, настройка под ваш сайт, поддержка и результаты открыто. Тексты проходят замер живости. Разбор до покупки – бесплатно."
   schema={schema}
 >
-  <!-- 1. Первый экран. Место под фото (скрин календаря/замера) ждёт материал владельца:
-       при получении добавить в .hero вторую колонку с изображением и alt «Замер живости текста и календарь выходов статей». -->
-  <section class="section" id="hero">
+  <section class="hero" id="hero">
+    <div class="hero__content">
+      <p class="hero__lead">для предпринимателей и маркетологов, которые устали платить SEO-щикам</p>
+      <h1 class="display display--hero hero__title">SEO-завод, который<br>уже работает</h1>
+      <p class="hero__desc">Не курс и не подрядчик «по промпту» – готовая система: статьи выходят сами, тексты не звучат как нейросеть, код остаётся у вас.</p>
+      <ul class="hero__bullets">
+        <li><svg class="tick" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7" fill="#0f68ff"/><path d="M4.5 7.8l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>код завода – ваш</b></span></li>
+        <li><svg class="tick" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7" fill="#0f68ff"/><path d="M4.5 7.8l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>каждый текст проходит замер живости</b> – ниже порога не выходит на сайт</span></li>
+        <li><svg class="tick" viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="7" fill="#0f68ff"/><path d="M4.5 7.8l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>результаты наших проектов открыты</b> – в разборах</span></li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn-pill" href="#zayavka"><span class="btn-pill__text">Разобрать мой сайт</span><span class="btn-pill__icon"><svg viewBox="0 0 13 13" aria-hidden="true"><path d={arrow}/></svg></span></a>
+        <a class="btn-pill btn-pill--dark" href="#zayavka" style="background:#101010"><span class="btn-pill__text">Хочу спросить</span><span class="btn-pill__icon"><svg viewBox="0 0 13 13" aria-hidden="true"><path d={arrow}/></svg></span></a>
+      </div>
+      <p class="hero__hint">Разбор – бесплатно, до покупки</p>
+      <p class="hero__trust">10+ лет сайтами и своим бизнесом – разборы открыты</p>
+      <div class="hero__links">
+        <a href="/zavod/">как устроен завод</a>
+        <a href="/cases/own-site/">кейс этого сайта</a>
+      </div>
+    </div>
+
+    <!-- Схема конвейера: то, что завод делает с сайтом клиента, словами клиента (план v2/v3) -->
+    <div class="hero__system" aria-hidden="true">
+      <svg class="hero__svg" viewBox="0 0 600 570" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="zvBaseGrad" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="375" y2="0">
+            <stop offset="0%" stop-color="#65717f" stop-opacity="0"></stop>
+            <stop offset="23%" stop-color="#65717f" stop-opacity="0"></stop>
+            <stop offset="38%" stop-color="#65717f" stop-opacity=".07"></stop>
+            <stop offset="58%" stop-color="#697582" stop-opacity=".26"></stop>
+            <stop offset="78%" stop-color="#77828e" stop-opacity=".58"></stop>
+            <stop offset="100%" stop-color="#8a949f" stop-opacity=".78"></stop>
+          </linearGradient>
+          <linearGradient id="zvBlueGrad" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="375" y2="0">
+            <stop offset="0%" stop-color="#0f68ff" stop-opacity="0"></stop>
+            <stop offset="22%" stop-color="#0f68ff" stop-opacity="0"></stop>
+            <stop offset="36%" stop-color="#0f68ff" stop-opacity=".08"></stop>
+            <stop offset="54%" stop-color="#0f68ff" stop-opacity=".32"></stop>
+            <stop offset="72%" stop-color="#0f76ff" stop-opacity=".7"></stop>
+            <stop offset="88%" stop-color="#1685ff" stop-opacity=".95"></stop>
+            <stop offset="100%" stop-color="#2b91ff" stop-opacity="1"></stop>
+          </linearGradient>
+        </defs>
+        <path class="hero__base" d="M-58 287 C38 287 83 287 118 253 C157 216 169 167 207 124 C249 77 299 62 350 58"></path>
+        <path class="hero__base" d="M-64 292 C40 292 91 292 132 267 C180 238 205 207 244 190 C282 173 317 168 350 166"></path>
+        <path class="hero__base" d="M-70 297 C43 297 102 297 160 289 C221 281 286 276 350 275"></path>
+        <path class="hero__base" d="M-64 302 C40 302 91 302 132 327 C180 356 205 369 244 381 C282 393 317 385 350 383"></path>
+        <path class="hero__base" d="M-58 307 C38 307 83 307 118 341 C157 378 169 427 207 452 C249 480 299 489 350 491"></path>
+        <path pathLength="1" class="hero__progress line-1" d="M-58 287 C38 287 83 287 118 253 C157 216 169 167 207 124 C249 77 299 62 350 58"></path>
+        <path pathLength="1" class="hero__progress line-2" d="M-64 292 C40 292 91 292 132 267 C180 238 205 207 244 190 C282 173 317 168 350 166"></path>
+        <path pathLength="1" class="hero__progress line-3" d="M-70 297 C43 297 102 297 160 289 C221 281 286 276 350 275"></path>
+        <path pathLength="1" class="hero__progress line-4" d="M-64 302 C40 302 91 302 132 327 C180 356 205 369 244 381 C282 393 317 385 350 383"></path>
+        <path pathLength="1" class="hero__progress line-5" d="M-58 307 C38 307 83 307 118 341 C157 378 169 427 207 452 C249 480 299 489 350 491"></path>
+        <path class="hero__arrow arrow-1" d="M348 50 L372 58 L348 66 Z"></path>
+        <path class="hero__arrow arrow-2" d="M348 158 L372 166 L348 174 Z"></path>
+        <path class="hero__arrow arrow-3" d="M348 267 L372 275 L348 283 Z"></path>
+        <path class="hero__arrow arrow-4" d="M348 375 L372 383 L348 391 Z"></path>
+        <path class="hero__arrow arrow-5" d="M348 483 L372 491 L348 499 Z"></path>
+      </svg>
+      <div class="hero__node hero__node--1"><span class="hero__node-icon"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></svg></span><span class="hero__node-label">Спрос</span></div>
+      <div class="hero__node hero__node--2"><span class="hero__node-icon"><svg viewBox="0 0 32 32"><path d="M9 10h14M9 16h14M9 22h9"/></svg></span><span class="hero__node-label">Темы</span></div>
+      <div class="hero__node hero__node--3"><span class="hero__node-icon"><svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M11 13h10M11 17h10M11 21h6"/></svg></span><span class="hero__node-label">Тексты</span></div>
+      <div class="hero__node hero__node--4"><span class="hero__node-icon"><svg viewBox="0 0 32 32"><path d="M16 22V9M10 15l6-6 6 6"/><path d="M8 25h16"/></svg></span><span class="hero__node-label">Выкладка</span></div>
+      <div class="hero__node hero__node--5"><span class="hero__node-icon"><svg viewBox="0 0 32 32"><path d="M7 24l6-8 5 4 7-10"/><path d="M25 10v6M25 10h-6"/></svg></span><span class="hero__node-label">Отчёт недели</span></div>
+    </div>
+
+    <p class="hero__trust hero__trust--bottom">10+ лет сайтами · завод работает на наших проектах · разборы с цифрами открыты</p>
+  </section>
+
+  <section class="section section--cards" id="puti">
     <div class="wrap">
-      <div class="hero">
-        <div class="stack">
-          <p class="muted">для предпринимателей и маркетологов, которые устали платить SEO-щикам</p>
-          <h1>SEO-завод, который уже работает</h1>
-          <p>Не курс и не подрядчик «по промпту» – готовая система: статьи выходят сами, тексты не звучат как нейросеть, код остаётся у вас.</p>
-          <ul>
-            <li><b>код завода – ваш</b></li>
-            <li><b>каждый текст проходит замер живости</b> – ниже порога не выходит на сайт</li>
-            <li><b>результаты наших проектов открыты</b> – в разборах</li>
-          </ul>
-          <div class="actions">
-            <a class="btn" href="#zayavka">Разобрать мой сайт</a>
-            <a class="btn ghost" href="#zayavka">Хочу спросить</a>
-          </div>
-          <p class="hint">Разбор – бесплатно, до покупки</p>
-          <p class="trust-line" style="border-top:0;margin-top:0;padding-top:0">10+ лет сайтами и своим бизнесом – разборы открыты</p>
-          <p class="muted" style="font-size:14px">Подробнее: <a href="/zavod/">как устроен завод</a> · <a href="/cases/own-site/">кейс этого сайта</a></p>
+      <h2 class="display display--2 rv">Что делать с контентом: три привычных пути и один рабочий</h2>
+      <div class="paths__grid">
+        <article class="path-card rv"><h3 class="card-title">SEO-щик на абонентке</h3><p>Дорого, а что он делает, видно только по счёту.</p></article>
+        <article class="path-card rv rv--d1"><h3 class="card-title">Курс по SEO</h3><p>Месяцами разбираться самому, на своих ошибках.</p></article>
+        <article class="path-card rv"><h3 class="card-title">Подрядчик «по промпту»</h3><p>Соберёт генератор и исчезнет после оплаты.</p></article>
+        <article class="path-card path-card--hit rv rv--d1"><h3 class="card-title">Четвёртый путь</h3><p>Завод, который мы уже построили и ведём им свои проекты: система + настройка + поддержка, код остаётся у вас.</p></article>
+      </div>
+      <p class="paths__after rv">Четвёртый путь – не обещание, а работающая система; вся механика описана в <a href="https://tema-mail.github.io/razbory/">открытых разборах</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="vnutri" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="display display--2 rv">Что входит в завод</h2>
+      <div class="vnutri__grid">
+        <div class="vnutri__aside rv">
+          <p class="lead">Шесть частей, из которых складывается работа: от спроса вашего рынка до поддержки живыми людьми.</p>
+          <div class="actions"><a class="btn-pill" href="#zayavka"><span class="btn-pill__text">Обсудить мой сайт</span><span class="btn-pill__icon"><svg viewBox="0 0 13 13" aria-hidden="true"><path d={arrow}/></svg></span></a></div>
+        </div>
+        <div class="vnutri__list rv rv--d1">
+          <div class="vnutri__item"><span class="vnutri__num">01</span><div><b>Код завода (Python)</b><p>– остаётся у вас, не аренда.</p></div></div>
+          <div class="vnutri__item"><span class="vnutri__num">02</span><div><b>Настройка под ваш сайт</b><p>спрос вашего рынка, карта страниц, красный список.</p></div></div>
+          <div class="vnutri__item"><span class="vnutri__num">03</span><div><b>Статьи, которые не звучат как нейросеть</b><p>замер живости баллом до 100 – ниже 70 текст не выходит на сайт.</p></div></div>
+          <div class="vnutri__item"><span class="vnutri__num">04</span><div><b>Темы – по деньгам</b><p>сначала то, что ближе к продающим страницам, потом частота.</p></div></div>
+          <div class="vnutri__item"><span class="vnutri__num">05</span><div><b>Техника по утрам: «было – стало»</b><p>съехавшее видно в тот же день.</p></div></div>
+          <div class="vnutri__item"><span class="vnutri__num">06</span><div><b>Поддержка живыми людьми</b><p>которые 10+ лет занимаются сайтами.</p></div></div>
         </div>
       </div>
-      <p class="trust-line">10+ лет сайтами · завод работает на наших проектах · разборы с цифрами открыты</p>
     </div>
   </section>
 
-  <!-- 2. Три пути и четвёртый -->
-  <section class="section" id="puti">
-    <div class="wrap stack">
-      <h2>Что делать с контентом: три привычных пути и один рабочий</h2>
-      <div class="grid" style="--cols:4">
-        <article class="card"><h3>SEO-щик на абонентке</h3><p>Дорого, а что он делает, видно только по счёту.</p></article>
-        <article class="card"><h3>Курс по SEO</h3><p>Месяцами разбираться самому, на своих ошибках.</p></article>
-        <article class="card"><h3>Подрядчик «по промпту»</h3><p>Соберёт генератор и исчезнет после оплаты.</p></article>
-        <article class="card hit"><h3>Четвёртый путь</h3><p>Завод, который мы уже построили и ведём им свои проекты: система + настройка + поддержка, код остаётся у вас.</p></article>
-      </div>
-      <p>Четвёртый путь – не обещание, а работающая система; вся механика описана в открытых разборах.</p>
-    </div>
-  </section>
-
-  <!-- 3. Что внутри завода -->
-  <section class="section" id="vnutri">
-    <div class="wrap stack">
-      <h2>Что входит в завод</h2>
-      <ul>
-        <li><b>Код завода (Python)</b> – остаётся у вас, не аренда.</li>
-        <li><b>Настройка под ваш сайт</b>: спрос вашего рынка, карта страниц, красный список.</li>
-        <li><b>Статьи, которые не звучат как нейросеть</b>: замер живости баллом до 100 – ниже 70 текст не выходит на сайт.</li>
-        <li><b>Темы – по деньгам</b>: сначала то, что ближе к продающим страницам, потом частота.</li>
-        <li><b>Техника по утрам: «было – стало»</b> – съехавшее видно в тот же день.</li>
-        <li><b>Поддержка живыми людьми</b>, которые 10+ лет занимаются сайтами.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 4. Доказательства. Три карточки-места под цифры (заявки / показы и охват / переходы) вставим, как владелец впишет цифры –
-       готовый блок лежит здесь в комментарии. Вымышленных значений на странице нет (правило «Клиентские страницы»). -->
+  <!-- Доказательства. Три карточки-места под цифры (заявки / показы / переходы) вставим, когда владелец даст цифры.
+       Готовый фрагмент – в комментарии ниже; вымышленных значений нет. -->
   <!--
-  <div class="lenta">
-    <article class="card"><div class="cifra"><b><ЦИФРА></b></div><h3>Заявки</h3></article>
-    <article class="card"><div class="cifra"><b><ЦИФРА></b></div><h3>Показы и охват</h3></article>
-    <article class="card"><div class="cifra"><b><ЦИФРА></b></div><h3>Переходы на сайт</h3></article>
-  </div>
+  <div class="dokaz__lenta">…карточки с цифрами владельца…</div>
   -->
-  <section class="section" id="dokaz">
-    <div class="wrap stack">
-      <h2>Завод ведёт наши проекты – цифры здесь</h2>
-      <p>Завод ведёт EV Sibir, Баланс, TEYES Sibir и этот сайт. Цифры каждого проекта лежат в открытых разборах – считаем и показываем без умолчаний.</p>
-      <div class="actions"><a class="btn" href="https://tema-mail.github.io/razbory/">Смотреть разборы</a></div>
-    </div>
-  </section>
-
-  <!-- 5. Цена. Строку гарантии не ставим, пока владелец не выберет формулировку (метка была: возврат при отсутствии роста после разбора, как у Васина, или своя). -->
-  <section class="section" id="cena">
-    <div class="wrap stack">
-      <h2>Сколько стоит завод</h2>
-      <p>Одна цена – <b>49 900 ₽</b>, без таймеров и «только сегодня».</p>
-      <ul>
-        <li><b>Входит</b>: код завода, настройка под ваш сайт, уроки и гайды, поддержка, обновления</li>
-        <li><b>Расходы сверху</b>: подписка на ИИ и хостинг – от 2 000 ₽/мес на сайт, это ваши счета</li>
-        <li><b>До покупки</b> – бесплатный разбор: посмотрим ваш сайт и скажем, подходит ли завод</li>
-      </ul>
-      <div class="actions"><a class="btn" href="#zayavka">Вступить в завод</a></div>
-      <p class="hint">Нажав, оставляете заявку на вступление – сначала бесплатный разбор сайта, потом завод.</p>
-    </div>
-  </section>
-
-  <!-- 6. История Артёма. Фото и 2–3 факта пути добавит владелец: тогда поставить изображение с alt «Портрет Артёма Галимова – основателя AI Завода» рядом с текстом. -->
-  <section class="section" id="istoriya">
-    <div class="wrap stack">
-      <h2>Кто за этим стоит</h2>
-      <p>Я занимаюсь сайтами и своим бизнесом больше десяти лет. Контент был нашей же болью: платили, ждали, не видели результата. Построили завод – сначала для своих проектов, и только потом поняли, что это можно отдать. Ведём им EV Sibir, Баланс, TEYES Sibir.</p>
-      <p>Вся механика и цифры – в открытых разборах; пишем только о том, что проверили сами.</p>
-    </div>
-  </section>
-
-  <!-- 7. Заявка. Тестовая форма по решению владельца: при отправке показывает «Принято» и данные не отправляет.
-       При бое подключить приёмник (Telegram-бот или API панели) и вписать срок ответа и кто свяжется (метки были в прототипе). -->
-  <section class="section" id="zayavka">
+  <section class="section" id="dokaz" style="padding-top:0">
     <div class="wrap">
-      <FormaRazbora />
+      <div class="dokaz rv">
+        <div class="dokaz__aside">
+          <h2 class="display display--3">Завод ведёт наши проекты – цифры здесь</h2>
+          <p class="lead">EV Sibir, Баланс, TEYES Sibir и этот сайт. Цифры каждого проекта лежат в открытых разборах – считаем и показываем без умолчаний.</p>
+          <div class="actions"><a class="btn-pill" href="https://tema-mail.github.io/razbory/" rel="noopener"><span class="btn-pill__text">Смотреть разборы</span><span class="btn-pill__icon"><svg viewBox="0 0 13 13" aria-hidden="true"><path d={arrow}/></svg></span></a></div>
+        </div>
+        <div class="dokaz__list rv rv--d1">
+          <a class="dokaz__row" href="/cases/own-site/"><span><b>Этот сайт</b><br><span>витрину ведёт сам завод</span></span><span class="link">кейс →</span></a>
+          <a class="dokaz__row" href="https://tema-mail.github.io/razbory/" rel="noopener"><span><b>EV Sibir</b><br><span>сервис и русификация китайских авто, Новосибирск</span></span><span class="link">разборы →</span></a>
+          <a class="dokaz__row" href="https://tema-mail.github.io/razbory/" rel="noopener"><span><b>Баланс</b><br><span>сеть фитнес-клубов</span></span><span class="link">разборы →</span></a>
+          <a class="dokaz__row" href="https://tema-mail.github.io/razbory/" rel="noopener"><span><b>TEYES Sibir</b><br><span>установка мультимедиа Teyes</span></span><span class="link">разборы →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Цена. Строку гарантии не ставим, пока владелец не выберет формулировку. -->
+  <section class="section" id="cena" style="padding-top:0">
+    <div class="wrap">
+      <div class="cena rv">
+        <div class="cena__inner">
+          <div>
+            <h2 class="display display--3">Сколько стоит завод</h2>
+            <div class="cena__price"><span class="num">49 900 ₽</span><span class="cena__price-note">одна цена, без таймеров и «только сегодня»</span></div>
+            <div class="cena__actions">
+              <a class="btn-pill" href="#zayavka"><span class="btn-pill__text">Вступить в завод</span><span class="btn-pill__icon"><svg viewBox="0 0 13 13" aria-hidden="true"><path d={arrow}/></svg></span></a>
+            </div>
+            <p class="cena__hint">Нажав, оставляете заявку на вступление – сначала бесплатный разбор сайта, потом завод.</p>
+          </div>
+          <div class="cena__list rv rv--d1">
+            <p class="cena__item"><b>Входит</b>: код завода, настройка под ваш сайт, уроки и гайды, поддержка, обновления</p>
+            <p class="cena__item"><b>Расходы сверху</b>: подписка на ИИ и хостинг – от 2 000 ₽/мес на сайт, это ваши счета</p>
+            <p class="cena__item"><b>До покупки</b> – бесплатный разбор: посмотрим ваш сайт и скажем, подходит ли завод</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="istoriya" style="padding-top:0">
+    <div class="wrap">
+      <div class="istoriya__card rv">
+        <div class="istoriya__text">
+          <h2 class="display display--3" style="color:var(--ink)">Кто за этим стоит</h2>
+          <p>Я занимаюсь сайтами и своим бизнесом больше десяти лет. Контент был нашей же болью: платили, ждали, не видели результата. Построили завод – сначала для своих проектов, и только потом поняли, что это можно отдать. Ведём им EV Sibir, Баланс, TEYES Sibir.</p>
+          <p>Вся механика и цифры – в открытых разборах; <b>пишем только о том, что проверили сами</b>.</p>
+          <p class="istoriya__links"><a href="https://tema-mail.github.io/razbory/" rel="noopener">Открытые разборы →</a></p>
+        </div>
+        <div class="istoriya__who">
+          <!-- Фото владельца придёт с материалом: поставить в этой колонке портрет с alt «Портрет Артёма Галимова – основателя AI Завода» -->
+          <span class="istoriya__name">Артём Галимов</span>
+          <span class="istoriya__role">основатель и руководитель AI Завода</span>
+          <a class="btn-round btn-round--light" href="https://t.me/Artem1Galimov" aria-label="Telegram Артёма" rel="noopener" style="background:var(--blue);color:#fff;margin-top:10px">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 3.2 2.7 10.6c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.4.8 1 .8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.7c.3-1.3-.5-1.9-1.9-1.4ZM8 13.5l9.5-6c.5-.3.9-.1.6.2l-8.1 7.3-.3 3.4-1.7-4.9Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zayavka" style="padding-top:0">
+    <div class="wrap">
+      <div class="zayavka rv">
+        <div class="zayavka__inner">
+          <div>
+            <h2 class="display display--3">Разбор вашего сайта – бесплатно и до покупки</h2>
+            <p class="zayavka__lead">Оставляете сайт – смотрим нишу, спрос и сайт, отвечаем, чем завод вам поможет и чем не поможет. Без обязательств: если завод не подходит, скажем прямо.</p>
+            <div class="zayavka__contact">
+              <a class="btn-pill btn-pill--dark" href="https://t.me/Artem1Galimov" rel="noopener"><span class="btn-pill__text">Написать в Telegram</span><span class="btn-pill__icon"><svg viewBox="0 0 13 13" aria-hidden="true"><path d={arrow}/></svg></span></a>
+              <span class="zayavka__contact-note">отвечает сам владелец, без ботов-посредников</span>
+            </div>
+          </div>
+          <FormaRazbora />
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
+
+<style is:global>@import '../styles/home.css';</style>
+
+<script>
+  // Цикл анимации схемы в hero: старт после заставки (или сразу), рисование 8.65 с, очистка, повтор
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let started = false;
+    const run = () => {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+      hero.classList.remove('is-running', 'is-clearing');
+      void (hero as HTMLElement).offsetWidth;
+      hero.classList.add('is-running');
+      timers.push(
+        setTimeout(() => hero.classList.add('is-clearing'), 8650),
+        setTimeout(() => hero.classList.remove('is-running', 'is-clearing'), 10250),
+        setTimeout(run, 10650)
+      );
+    };
+    const start = () => {
+      if (started) return;
+      started = true;
+      hero.classList.add('is-started');
+      timers.push(setTimeout(run, 550));
+    };
+    const intro = document.getElementById('intro');
+    if (intro && document.documentElement.classList.contains('intro-lock')) {
+      document.addEventListener('intro-done', () => setTimeout(start, 250), { once: true });
+      setTimeout(start, 6900); // страховка, если заставка зависла
+    } else {
+      setTimeout(start, 250);
+    }
+  }
+</script>

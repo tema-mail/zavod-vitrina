@@ -1,28 +1,29 @@
 ---
-// Общий каркас страниц витрины AI Завода.
-// Шрифт Inter – решение владельца 28.11 (как в пульте и кабинетах Завода).
+// Общий каркас витрины AI Завода. Стилистика deford.ru (референс владельца 28.11.2026), правила – DESIGN.md.
+// Шрифт Inter self-host; заголовки – Arial 700 с плотным трекингом (как у эталона).
 import '@fontsource/inter/cyrillic-400.css';
+import '@fontsource/inter/cyrillic-500.css';
 import '@fontsource/inter/cyrillic-600.css';
-import '@fontsource/inter/cyrillic-700.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
-import '../styles/global.css';
+import '../styles/tokens.css';
+import '../styles/chrome.css';
+import '../styles/intro.css';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
   schema?: object;
+  /** тёмная тема первого экрана: шапка начинается на тёмном фоне */
+  darkTop?: boolean;
 }
-const { title, description, noindex = false, schema } = Astro.props;
+const { title, description, noindex = false, schema, darkTop = true } = Astro.props;
 const canonicalPunycode = 'https://xn--80aegbamtybgbg2atc.xn--p1ai';
 const canonical = canonicalPunycode + Astro.url.pathname.replace(/\/index\.html$/, '/');
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
-// Кнопка «Разобрать мой сайт»: на главной – к форме на этой же странице,
-// на остальных – на страницу заявки. «Хочу спросить» – тоже к форме, пока нет ссылки Telegram (метка в HTML-комментарии ниже).
 const ctaHref = isHome ? '#zayavka' : '/contacts/';
-const dom = 'сеоконтентзавод.рф';
+const tg = 'https://t.me/Artem1Galimov';
 ---
 <!doctype html>
 <html lang="ru">
@@ -34,50 +35,226 @@ const dom = 'сеоконтентзавод.рф';
   {noindex && <meta name="robots" content="noindex,nofollow">}
   <link rel="canonical" href={canonical}>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content={darkTop ? '#1a1a1c' : '#ffffff'}>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Завод">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
-  <!-- og:image: обложку 1200×630 нарисуем и подключим отдельно (решение собрано, файл придёт позже) -->
+  <!-- og:image: обложка 1200×630 – после утверждения дизайна -->
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="logo" href="/">AI Завод</a>
-      <span class="descr">AI Завод – система контента для сайта</span>
-      <!-- Ссылка Telegram появится здесь, как пришлёт владелец; пока «Хочу спросить» ведёт к форме с полем Telegram -->
-      <a class="btn ghost hide-m" href={ctaHref}>Хочу спросить</a>
-      <a class="btn" href={ctaHref}>Разобрать мой сайт</a>
+<body class={darkTop ? 'top-dark' : ''}>
+
+  <div class="cursor" data-cursor aria-hidden="true">
+    {Array.from({ length: 20 }).map(() => <span class="cursor__dot"></span>)}
+  </div>
+
+  <!-- Интро-заставка: один раз на устройство (правило владельца 13.11, как у эталона); reduced-motion пропускает -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__scene">
+      <div class="intro__kicker">статьи для сайта можно делать по-разному,<br>но как связать это в одно – непонятно</div>
+      <div class="intro__dot"></div>
+      <div class="intro__tags">
+        <span class="intro__tag" style="--x:-33vw;--y:-23vh;--r:-7deg">seo</span>
+        <span class="intro__tag intro__tag--blue" style="--x:-14vw;--y:-17vh;--r:3deg">спрос</span>
+        <span class="intro__tag" style="--x:26vw;--y:-24vh;--r:5deg">тексты</span>
+        <span class="intro__tag" style="--x:-30vw;--y:3vh;--r:5deg">темы</span>
+        <span class="intro__tag intro__tag--blue" style="--x:-17vw;--y:12vh;--r:-13deg">замер живости</span>
+        <span class="intro__tag" style="--x:33vw;--y:-6vh;--r:-5deg">выкладка</span>
+        <span class="intro__tag intro__tag--blue" style="--x:28vw;--y:4vh;--r:-13deg">конвейер</span>
+        <span class="intro__tag" style="--x:22vw;--y:14vh;--r:0deg">отчёт</span>
+        <span class="intro__tag" style="--x:-15vw;--y:27vh;--r:0deg">ai</span>
+        <span class="intro__tag intro__tag--blue" style="--x:1vw;--y:29vh;--r:0deg">поддержка</span>
+      </div>
+      <div class="intro__main">
+        <span>мы собираем</span>
+        <span>всё это в</span>
+        <span>завод</span>
+      </div>
+      <div class="intro__bottom">который уже работает на наших проектах</div>
     </div>
-    <nav class="wrap site-nav">
-      <a href="/#puti">Пути и четвёртый</a>
-      <a href="/#vnutri">Что внутри</a>
-      <a href="/#dokaz">Цифры</a>
-      <a href="/#cena">Цена</a>
-      <a href="/#istoriya">Кто за этим</a>
-      <a href="/#zayavka">Разбор сайта</a>
-    </nav>
+    <div class="intro__blue"></div>
+    <div class="intro__final">
+      <strong>SEO-завод,<br>который уже работает</strong>
+      <span>смотреть дальше</span>
+    </div>
+  </div>
+
+  <header class="header" data-header data-dark-top={darkTop ? '' : undefined}>
+    <div class="header__inner">
+      <div class="header__brand">
+        <a class="btn-round" href={tg} aria-label="Telegram" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 3.2 2.7 10.6c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.4.8 1 .8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.7c.3-1.3-.5-1.9-1.9-1.4ZM8 13.5l9.5-6c.5-.3.9-.1.6.2l-8.1 7.3-.3 3.4-1.7-4.9Z"/></svg>
+        </a>
+        <a class="header__name" href="/">AI Завод</a>
+      </div>
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a href="/#puti">Почему завод</a>
+        <a href="/#vnutri">Что входит</a>
+        <a href="/#dokaz">Проекты</a>
+        <a href="/#cena">Цена</a>
+        <a href="/#zayavka">Разбор сайта</a>
+      </nav>
+      <div class="header__cta">
+        <a class="btn-cta" href={ctaHref}>Разобрать мой сайт</a>
+      </div>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" data-burger>
+        <span></span><span></span><span></span>
+      </button>
+      <div class="header__menu" data-menu>
+        <nav aria-label="Мобильная навигация">
+          <a href="/#puti">Почему завод</a>
+          <a href="/#vnutri">Что входит</a>
+          <a href="/#dokaz">Проекты</a>
+          <a href="/#cena">Цена</a>
+          <a href="/#zayavka">Разбор сайта</a>
+        </nav>
+        <a class="btn-cta" href={ctaHref}>Разобрать мой сайт</a>
+        <a class="header__menu-tg" href={tg} target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
   </header>
 
   <main>
     <slot />
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap stack">
-      <span><b>AI Завод</b> – система контента для сайта. Артём Галимов.</span>
-      <span class="muted">
-        <a href="/about/">О нас</a> · <a href="/privacy-policy/">Политика конфиденциальности</a> · <a href="/oferta/">Оферта</a>
-      </span>
-      <span class="muted small">© 2026 AI Завод · {dom}</span>
+  <footer class="footer">
+    <div class="footer__panel">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="btn-round btn-round--light" href={tg} aria-label="Telegram" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 3.2 2.7 10.6c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.4.8 1 .8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.7c.3-1.3-.5-1.9-1.9-1.4ZM8 13.5l9.5-6c.5-.3.9-.1.6.2l-8.1 7.3-.3 3.4-1.7-4.9Z"/></svg>
+          </a>
+          <a class="footer__name" href="/">AI Завод</a>
+        </div>
+        <nav class="footer__menu" aria-label="Навигация в подвале">
+          <a href="/zavod/">Как устроен</a>
+          <a href="/cases/">Проекты</a>
+          <a href="/pricing/">Цена</a>
+          <a href="/about/">О нас</a>
+          <a href="/contacts/">Разбор сайта</a>
+        </nav>
+        <div class="footer__cta">
+          <a class="btn-cta" href={ctaHref}>Разобрать мой сайт</a>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>AI Завод – система контента для сайта. Артём Галимов. © 2026</span>
+        <span class="footer__legal-links">
+          <a href="/privacy-policy/">Политика конфиденциальности</a>
+          <a href="/oferta/">Оферта</a>
+        </span>
+      </div>
     </div>
   </footer>
 
-  <div class="sticky-actions">
-    <a class="btn" href={ctaHref}>Разобрать мой сайт</a>
-    <a class="btn ghost" href={ctaHref}>Хочу спросить</a>
+  <div class="sticky">
+    <a class="btn-pill btn-pill--compact" href={ctaHref}><span class="btn-pill__text">Разобрать мой сайт</span><span class="btn-pill__icon"><svg viewBox="0 0 13 13"><path d="M1.5 11.5 11 2M4.5 1.5H11.5V8.5"/></svg></span></a>
+    <a class="btn-round" href={tg} aria-label="Написать в Telegram" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M21.9 3.2 2.7 10.6c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.4.8 1 .8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.7c.3-1.3-.5-1.9-1.9-1.4ZM8 13.5l9.5-6c.5-.3.9-.1.6.2l-8.1 7.3-.3 3.4-1.7-4.9Z"/></svg>
+    </a>
   </div>
+
+  <script>
+    // Шапка: тень при скролле, бургер на телефоне
+    const header = document.querySelector('[data-header]');
+    if (header) {
+      const burger = header.querySelector('[data-burger]');
+      const setOpen = (v: boolean) => {
+        header.classList.toggle('is-open', v);
+        burger?.setAttribute('aria-expanded', String(v));
+        burger?.setAttribute('aria-label', v ? 'Закрыть меню' : 'Открыть меню');
+      };
+      burger?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); setOpen(!header.classList.contains('is-open')); });
+      header.querySelectorAll('.header__menu a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      document.addEventListener('click', (e) => { if (header.classList.contains('is-open') && !header.contains(e.target as Node)) setOpen(false); });
+      window.addEventListener('resize', () => { if (window.innerWidth > 640) setOpen(false); }, { passive: true });
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 80);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Плавный скролл по якорям с учётом шапки
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      const href = a.getAttribute('href') ?? '';
+      if (href === '#' || href.startsWith('#zeropopup')) return;
+      const el = document.querySelector(href);
+      if (!el) return;
+      e.preventDefault();
+      const y = el.getBoundingClientRect().top + window.scrollY - 3;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+
+    // Reveal при скролле: .rv получает .in-view; reduced-motion – всё видно сразу
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rv = document.querySelectorAll('.rv');
+    if (reduced) rv.forEach((el) => el.classList.add('in-view'));
+    else {
+      const io = new IntersectionObserver((entries) => {
+        for (const en of entries) if (en.isIntersecting) { (en.target as HTMLElement).classList.add('in-view'); io.unobserve(en.target); }
+      }, { threshold: 0.12 });
+      rv.forEach((el) => io.observe(el));
+    }
+
+    // Интро-заставка: только первый заход на устройстве, сокращённая версия 6.4 с
+    const intro = document.getElementById('intro');
+    const html = document.documentElement;
+    if (intro) {
+      if (reduced || localStorage.getItem('zv-intro-seen')) {
+        intro.remove();
+      } else {
+        html.classList.add('intro-lock');
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          intro.classList.add('is-hide');
+          html.classList.remove('intro-lock');
+          localStorage.setItem('zv-intro-seen', '1');
+          document.dispatchEvent(new CustomEvent('intro-done'));
+          setTimeout(() => intro.remove(), 950);
+        };
+        window.addEventListener('load', () => setTimeout(finish, 6400));
+        setTimeout(() => { if (document.body.contains(intro)) finish(); }, 8000);
+        intro.addEventListener('click', finish);
+      }
+    }
+
+    // Курсор-«хвост» из точек: только мышь и без reduced-motion (механика эталона)
+    const cursor = document.querySelector('[data-cursor]');
+    if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
+      const dots = Array.from(cursor.querySelectorAll('.cursor__dot')).map((el) => ({ el: el as HTMLElement, x: 0, y: 0 }));
+      const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      let active = false, idle = false, timer: ReturnType<typeof setTimeout>;
+      document.addEventListener('mousemove', (e) => {
+        target.x = e.clientX; target.y = e.clientY; idle = false;
+        if (!active) {
+          active = true;
+          cursor.classList.add('is-active');
+          dots.forEach((d) => { d.x = target.x; d.y = target.y; });
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => { idle = true; }, 150);
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => { active = false; cursor.classList.remove('is-active'); });
+      const step = () => {
+        let { x, y } = target;
+        dots.forEach((d, i) => {
+          d.x += (x - d.x) * 0.35; d.y += (y - d.y) * 0.35;
+          const k = 1 - i / dots.length;
+          const s = idle ? k * 0.45 + 0.25 : k * 0.75 + 0.25;
+          d.el.style.transform = `translate(${d.x}px, ${d.y}px) translate(-50%, -50%) scale(${s})`;
+          x = d.x; y = d.y;
+        });
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  </script>
 </body>
 </html>
