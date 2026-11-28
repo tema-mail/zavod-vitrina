@@ -85,3 +85,9 @@
 - Домашка: курс Paradigma 2022 (структура «оффер → описание → соответствие → доверие → мотивация», 5 правил), карточки formuly-offera, glavnaya-16-blokov, par-pervyy-ekran, chetyre-ugla-zagolovka, 39-pravil-teksta, knopki, prizyv-mezhdu-blokami, fakt-doveriya.
 - План v4: docs/marketing/2026-11-28-glavnaya-v4.md – новый CORE, 4 варианта H1 по углам (в прототипе – «результат»), 10 блоков с парами было/стало, отчёт недели отдельным блоком, FAQ из 4 возражений, призыв между блоками.
 - Агент site-prototype собирает prototip/glavnaya-v4.html (v3 сохранён).
+
+## Прототип v4 собран (28.11, ночь)
+- Агент site-prototype: prototip/glavnaya-v4.html, 10 блоков + призыв-плашка, kit PASS, свои проверки PASS, скрины prototip/_snimki-v4/. H1 «Результат» в прототипе, 3 альтернативы – в комментарии.
+- Сверка маркетолога: H2 цены правлен («X – и Y» ловился) → «Цена 49 900 ₽ за весь завод, без доплат»; H2 FAQ «Что спрашивают перед вступлением в завод»; SEO-задание v4 – docs/marketing/seo-glavnaya-v4.md (FAQPage вернулся); цепочка data-question собрана по смыслу; режимы 6 vniz / 8 akkordeon.
+- Pages: Jekyll падал на astro-файлах (front-matter `---`) – лечится .nojekyll в корне; v3 и v4 отдаются 200.
+- Ждёт Артёма: смотреть v4, выбрать H1 из 4 вариантов, правки текстом.
