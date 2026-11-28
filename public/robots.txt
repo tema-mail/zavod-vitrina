@@ -1,0 +1,4 @@
+# Тест-режим до боевого запуска: форма без приёмника, DNS не переведён.
+# При бое заменить на: Allow all + Sitemap https://xn--80aegbamtybgbg2atc.xn--p1ai/sitemap-index.xml
+User-agent: *
+Disallow: /
